@@ -1,0 +1,39 @@
+.game-main { max-width: 1180px; margin: 0 auto; padding: 96px 24px 80px; display: flex; flex-direction: column; gap: 28px; }
+.rarity-common { --rarity-color: #9aa8c7; }
+.rarity-uncommon { --rarity-color: #00ff9d; }
+.rarity-rare { --rarity-color: #00f0ff; }
+.rarity-epic { --rarity-color: #c77dff; }
+.rarity-legendary { --rarity-color: #ffd000; }
+.rarity-secret { --rarity-color: #ff007f; }
+.rarity-badge {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; padding: 3px 8px;
+  border-radius: 6px; border: 1px solid var(--rarity-color, #00f0ff); color: var(--rarity-color, #00f0ff); text-transform: uppercase;
+}
+.ach-card {
+  background: var(--glass-bg); border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--rarity-color, #00f0ff); border-radius: 12px; padding: 18px;
+  display: flex; gap: 14px; align-items: flex-start; transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.ach-card.is-locked { opacity: 0.55; filter: grayscale(0.75); }
+.ach-icon {
+  width: 46px; height: 46px; border-radius: 10px; background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--rarity-color, #00f0ff); display: grid; place-items: center; font-size: 1.35rem; flex-shrink: 0;
+}
+.puzzle-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.puzzle-card.is-solved { border-color: var(--neon-mint); }
+.puzzle-options, .puzzle-input-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.rhythm-seq { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px; background: rgba(7, 9, 19, 0.75); border-radius: 10px; }
+.pulse-node { width: 38px; height: 38px; border-radius: 8px; border: 2px solid var(--neon-cyan); display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; }
+.pulse-node.high { height: 52px; background: rgba(0, 240, 255, 0.22); }
+.pulse-node.low { height: 26px; border-color: var(--neon-magenta); }
+.pulse-node.missing { border-style: dashed; border-color: var(--neon-gold); color: var(--neon-gold); }
+.craft-box {
+  background: rgba(0, 255, 157, 0.06); border: 1px solid rgba(0, 255, 157, 0.3);
+  border-radius: 14px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+.access-tier {
+  background: var(--glass-bg); border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.access-tier.is-current { border-color: var(--neon-cyan); box-shadow: 0 0 24px rgba(0, 240, 255, 0.2); }
+.access-tier.is-unlocked { border-left: 4px solid var(--neon-mint); }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE DEMON ARCHIVE — TOP 150 | GD Digital Universe</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/demonlist.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css">
+</head>
+<body class="theme-demon">
+  <div class="bg-grid"></div><div class="bg-glow"></div>
+  <div class="mouse-light-layer mode-soft" id="mouseLightLayer"><div class="mouse-light-orb" id="mouseLightPrimary"></div><div class="mouse-light-orb secondary-orb" id="mouseLightSecondary"></div></div>
+  <div class="geo-world-layer" id="geoWorldLayer"></div>
+
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left"><a href="../index.html" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a></div>
+    <nav class="hud-nav" id="hudNav"><a href="../index.html" class="nav-link">Главная</a><a href="map.html" class="nav-link">Карта мира</a><a href="demonlist.html" class="nav-link active nav-demon">Demon Archive</a><a href="history.html" class="nav-link">История</a><a href="mechanics.html" class="nav-link">Механики</a><a href="editor.html" class="nav-link">Редактор</a></nav>
+    <div class="hud-right"><button type="button" class="btn-burger" id="btnBurger"><span></span><span></span><span></span></button></div>
+  </header>
+
+  <main class="demon-main">
+    <section class="demon-hero">
+      <div><div class="portal-badge" style="border-color:#ff2a4b;color:#ff758f;">LIVE POINTERCRATE DATA</div><h1>THE DEMON ARCHIVE — TOP 150</h1><p class="muted-text" style="margin-top:8px;">Актуальный рейтинг по данным <a href="https://pointercrate.com/demonlist/" target="_blank" rel="noopener" style="color:#00f0ff;">Pointercrate Demonlist</a>.</p></div>
+      <button type="button" class="btn-primary" id="btnUpdateRanking" style="background:linear-gradient(135deg,#ff2a4b,#ff007f);color:#fff;">↻ UPDATE RANKING</button>
+    </section>
+    <section class="demon-controls-bar">
+      <div class="demon-tabs"><button type="button" class="demon-tab active" data-tab="main">MAIN LIST (1–75)</button><button type="button" class="demon-tab" data-tab="extended">EXTENDED LIST (76–150)</button><button type="button" class="demon-tab" data-tab="history">СДВИГИ ПОЗИЦИЙ</button></div>
+      <div class="demon-search-group"><input type="search" id="demonSearchInput" class="demon-input" placeholder="Поиск по названию, позиции, автору..."></div>
+    </section>
+    <div class="demon-status-bar"><span id="demonStatusText">Инициализация архива...</span><span>Источник: pointercrate.com/api/v2/demons/listed/</span></div>
+    <section class="top3-grid" id="top3Grid"></section><section class="demon-grid" id="demonGrid"></section>
+  </main>
+
+  <div class="compare-dock hidden" id="compareDock"><span id="compareCount">Выбрано: 0</span><button type="button" class="btn-primary" id="btnOpenCompare" style="padding:8px 16px;">Сравнить</button><button type="button" class="btn-secondary" id="btnClearCompare" style="padding:8px 14px;">Сбросить</button></div>
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../js/data.js"></script><script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/lighting.js"></script><script src="../js/worldPhysics.js"></script><script src="../js/settings.js"></script><script src="../js/particles.js"></script><script src="../js/timeTravel.js"></script><script src="../js/atmosphere.js"></script><script src="../js/console.js"></script><script src="../js/demonlistApi.js"></script><script src="../js/demonlist.js"></script>
+  <script src="../js/audioLibrary.js"></script><script src="../js/audioSettings.js"></script><script src="../js/customAudio.js"></script><script src="../js/soundEffects.js"></script><script src="../js/musicPlayer.js"></script><script src="../js/audioVisualizer.js"></script><script src="../js/audioReactions.js"></script><script src="../js/audioEngine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{if(window.GDUniverse.AudioEngine)window.GDUniverse.AudioEngine.init();});</script>
+</body>
+</html>

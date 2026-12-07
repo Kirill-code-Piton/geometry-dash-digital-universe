@@ -1,0 +1,76 @@
+.geo-world-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: -1; }
+.geo-shape {
+  position: absolute; border: 1.5px solid var(--zone-primary); opacity: 0.22;
+  will-change: transform, opacity; transition: border-color 0.6s ease, box-shadow 0.6s ease;
+}
+.geo-shape.shape-cube { border-radius: 4px; box-shadow: 0 0 14px color-mix(in srgb, var(--zone-primary) 35%, transparent); }
+.geo-shape.shape-diamond { border-radius: 2px; transform: rotate(45deg); }
+.geo-shape.shape-ring { border-radius: 50%; border-style: dashed; }
+.geo-shape.shape-triangle {
+  width: 0 !important; height: 0 !important;
+  border-left: 16px solid transparent; border-right: 16px solid transparent;
+  border-bottom: 28px solid color-mix(in srgb, var(--zone-secondary) 45%, transparent);
+  border-top: none; background: transparent;
+}
+
+.reveal-on-scroll {
+  opacity: 0; transform: translateY(28px) scale(0.98);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+.tilt-card { transform-style: preserve-3d; will-change: transform; }
+.magnetic-btn { will-change: transform; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease; }
+
+.section-block { position: relative; }
+.neon-divider {
+  height: 1px; width: 100%;
+  background: linear-gradient(90deg, transparent, var(--zone-primary), var(--zone-secondary), transparent);
+  opacity: 0.45; animation: pulseLine 4s ease-in-out infinite;
+}
+
+.world-transition-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 400; display: grid; place-items: center;
+  opacity: 0; background: radial-gradient(circle at center, color-mix(in srgb, var(--zone-primary) 28%, transparent), #050711 72%);
+  transition: opacity 0.35s ease;
+}
+.world-transition-overlay.active { opacity: 1; pointer-events: all; }
+.transition-vortex {
+  width: 140px; height: 140px; border-radius: 50%; border: 3px solid var(--zone-primary);
+  box-shadow: 0 0 40px var(--zone-primary), inset 0 0 30px var(--zone-secondary);
+  transform: scale(0.2) rotate(0deg); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.world-transition-overlay.active .transition-vortex { transform: scale(2.4) rotate(180deg); }
+.transition-label {
+  position: absolute; font-family: var(--font-display); font-size: 0.95rem;
+  letter-spacing: 0.22em; color: var(--text-main); text-shadow: 0 0 16px var(--zone-primary);
+}
+
+.glitch-active .portal-title, .glitch-active .section-head h2 { animation: subtleGlitch 3.8s infinite; }
+body.event-pulse .bg-glow { filter: brightness(1.45); transition: filter 0.3s ease; }
+
+.physics-lab-bar {
+  background: var(--glass-bg); backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--zone-primary) 38%, transparent);
+  border-radius: var(--radius-md); padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;
+}
+.physics-lab-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.physics-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.physics-pill {
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-muted); padding: 7px 13px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; transition: all 0.2s ease;
+}
+.physics-pill:hover, .physics-pill.active {
+  color: #050814; background: var(--zone-primary); border-color: var(--zone-primary);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--zone-primary) 50%, transparent);
+}
+.lighting-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.lighting-label { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin-right: 4px; }
+
+@keyframes pulseLine { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.75; } }
+@keyframes subtleGlitch {
+  0%, 92%, 100% { transform: translate(0); text-shadow: 0 0 24px var(--zone-primary); }
+  94% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ff003c, -2px 0 #00ff41; }
+  96% { transform: translate(2px, -1px); text-shadow: -2px 0 #ff003c, 2px 0 #00ff41; }
+}

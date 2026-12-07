@@ -1,0 +1,33 @@
+body.theme-core { --zone-primary: #00f0ff; --zone-secondary: #00ff9d; }
+body.theme-neon-city { --zone-primary: #ff007f; --zone-secondary: #9d4edd; }
+body.theme-stereo { --zone-primary: #ffd000; --zone-secondary: #00f0ff; }
+body.theme-gravity { --zone-primary: #3a86ff; --zone-secondary: #8338ec; }
+body.theme-portal { --zone-primary: #00ff9d; --zone-secondary: #00bbf9; }
+body.theme-demon { --zone-primary: #ff2a4b; --zone-secondary: #ff758f; }
+body.theme-chaos { --zone-primary: #ff006e; --zone-secondary: #fb5607; }
+body.theme-unknown { --zone-primary: #00ff41; --zone-secondary: #ff003c; }
+
+.mouse-light-layer { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.mouse-light-orb {
+  position: fixed; top: 0; left: 0; width: 420px; height: 420px; border-radius: 50%;
+  pointer-events: none; transform: translate3d(-50%, -50%, 0); opacity: 0.42; filter: blur(75px);
+  background: radial-gradient(circle, var(--zone-primary) 0%, transparent 70%);
+  transition: background 0.4s ease, opacity 0.3s ease; will-change: transform;
+}
+.mouse-light-orb.secondary-orb {
+  width: 280px; height: 280px; opacity: 0; filter: blur(65px);
+  background: radial-gradient(circle, var(--zone-secondary) 0%, transparent 70%);
+}
+.mouse-light-layer.mode-soft .mouse-light-orb { opacity: 0.34; filter: blur(85px); }
+.mouse-light-layer.mode-neon .mouse-light-orb { opacity: 0.62; filter: blur(55px); }
+.mouse-light-layer.mode-aurora .mouse-light-orb {
+  width: 520px; height: 520px; opacity: 0.5;
+  background: conic-gradient(from 0deg, var(--zone-primary), var(--zone-secondary), #7b2cbf, var(--zone-primary));
+  filter: blur(95px);
+}
+.mouse-light-layer.mode-double .mouse-light-orb.secondary-orb { opacity: 0.48; }
+.mouse-light-layer.mode-rgb .mouse-light-orb { opacity: 0.55; animation: rgbHueCycle 8s linear infinite; }
+.mouse-light-layer.mode-geometric .mouse-light-orb { border-radius: 18%; filter: blur(45px); opacity: 0.52; border: 2px solid var(--zone-primary); }
+.mouse-light-layer.light-disabled { display: none; }
+
+@keyframes rgbHueCycle { to { filter: blur(65px) hue-rotate(360deg); } }

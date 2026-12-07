@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Достижения — GD Digital Universe</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/game.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css">
+</head>
+<body class="theme-core">
+  <div class="bg-grid"></div>
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left"><a href="../index.html" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a></div>
+    <nav class="hud-nav" id="hudNav"><a href="../index.html" class="nav-link">Главная</a><a href="map.html" class="nav-link">Карта мира</a><a href="achievements.html" class="nav-link active">Достижения</a><a href="puzzles.html" class="nav-link">Головоломки</a><a href="inventory.html" class="nav-link">Инвентарь</a><a href="access.html" class="nav-link">Допуск</a></nav>
+    <div class="hud-right"><button type="button" class="btn-burger" id="btnBurger"><span></span><span></span><span></span></button></div>
+  </header>
+  <main class="game-main"><div class="section-head"><h1>Достижения исследователя</h1><span class="section-tag" id="achCounter">0 / 8</span></div><div class="cards-grid" id="achievementsGrid"></div></main>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="../js/data.js"></script><script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/settings.js"></script><script src="../js/particles.js"></script><script src="../js/timeTravel.js"></script><script src="../js/atmosphere.js"></script><script src="../js/achievements.js"></script><script src="../js/console.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { Navigation, Storage, Achievements, Atmosphere, RootConsole } = window.GDUniverse;
+      Navigation.init(); Atmosphere.init(); RootConsole.init(); Achievements.checkAutoUnlocks();
+      const unlocked = Storage.getState().unlockedAchievements;
+      document.getElementById('achCounter').textContent = `${Object.keys(unlocked).length} / ${Achievements.LIST.length}`;
+      document.getElementById('achievementsGrid').innerHTML = Achievements.LIST.map((a) => {
+        const date = unlocked[a.id];
+        return `<article class="ach-card rarity-${a.rarity} ${date ? '' : 'is-locked'}"><div class="ach-icon">${a.icon}</div><div><span class="rarity-badge">${a.rarity}</span><h3 style="margin:6px 0 4px;">${a.title}</h3><p class="muted-text">${a.desc}</p><p style="font-size:0.78rem;margin-top:6px;color:var(--neon-cyan);">${date ? `Открыто: ${date}` : `Условие: ${a.condition}`}</p></div></article>`;
+      }).join('');
+    });
+  </script>
+  <script src="../js/audioLibrary.js"></script><script src="../js/audioSettings.js"></script><script src="../js/customAudio.js"></script><script src="../js/soundEffects.js"></script><script src="../js/musicPlayer.js"></script><script src="../js/audioVisualizer.js"></script><script src="../js/audioReactions.js"></script><script src="../js/audioEngine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{if(window.GDUniverse.AudioEngine)window.GDUniverse.AudioEngine.init();});</script>
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+</body>
+</html>

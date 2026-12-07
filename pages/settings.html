@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки атмосферы и звука — GD Digital Universe</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/settings.css"><link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css"><link rel="stylesheet" href="../css/audioSettings.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="theme-core">
+  <div class="bg-grid"></div>
+  <div class="mouse-light-layer mode-soft" id="mouseLightLayer"><div class="mouse-light-orb" id="mouseLightPrimary"></div><div class="mouse-light-orb secondary-orb" id="mouseLightSecondary"></div></div>
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left"><a href="../index.html" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a></div>
+    <nav class="hud-nav" id="hudNav"><a href="../index.html" class="nav-link">Главная</a><a href="map.html" class="nav-link">Карта мира</a><a href="settings.html" class="nav-link active">Настройки</a></nav>
+    <div class="hud-right"><button type="button" class="btn-burger" id="btnBurger"><span></span><span></span><span></span></button></div>
+  </header>
+
+  <main class="settings-main">
+    <div class="section-head">
+      <h1>Atmosphere & Audio Settings</h1>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn-primary" id="btnRandomizeAtmo" style="padding:10px 16px;">✦ Randomize Atmosphere</button>
+        <button type="button" class="btn-secondary" id="btnEnterScreenshot" style="padding:10px 16px;">📷 Screenshot Mode</button>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <section class="settings-card"><div class="section-head"><h3>Погода и частицы</h3><button type="button" class="lock-toggle" data-lock="weather">LOCK</button></div><div class="setting-row"><span>Эффект</span><select id="setWeather" class="setting-select"><option value="stars">Звёзды</option><option value="snow">Снег</option><option value="sakura">Сакура</option><option value="autumn">Листопад</option><option value="rain">Дождь</option><option value="aurora">Северное сияние</option><option value="fireworks">Фейерверки</option><option value="none">Отключено</option></select></div><div class="setting-row"><span>Количество частиц</span><input type="range" id="setParticleCount" min="10" max="120"></div></section>
+      <section class="settings-card"><div class="section-head"><h3>Time Travel (Время суток)</h3><button type="button" class="lock-toggle" data-lock="timeMode">LOCK</button></div><div class="setting-row"><span>Режим времени</span><select id="setTimeMode" class="setting-select"><option value="auto">AUTO TIME (Местное)</option><option value="dawn">DAWN (Рассвет)</option><option value="day">DAY (День)</option><option value="sunset">SUNSET (Закат)</option><option value="night">NIGHT (Ночь)</option></select></div></section>
+      <section class="settings-card"><div class="section-head"><h3>Dynamic Mouse Light</h3><button type="button" class="lock-toggle" data-lock="lightMode">LOCK</button></div><div class="setting-row"><span>Стиль свечения</span><select id="setLightMode" class="setting-select"><option value="soft">Soft Glow</option><option value="neon">Neon Glow</option><option value="aurora">Aurora</option><option value="double">Double Light</option><option value="rgb">RGB Light</option><option value="geometric">Geometric</option></select></div><div class="setting-row"><span>Свет активен</span><input type="checkbox" id="setLightEnabled"></div></section>
+      <section class="settings-card"><h3>Собственный фон</h3><input type="file" id="setCustomBgFile" accept="image/png,image/jpeg,image/webp"><div class="setting-row"><span>Яркость (%)</span><input type="range" id="setBgBrightness" min="30" max="140"></div><div class="setting-row"><span>Размытие (px)</span><input type="range" id="setBgBlur" min="0" max="16"></div><button type="button" class="btn-secondary" id="btnClearBg" style="padding:8px 12px;">Удалить свой фон</button></section>
+    </div>
+
+    <!-- AUDIO SETTINGS -->
+    <section class="audio-settings-section" id="audio-settings">
+      <div class="section-head"><h2>AUDIO ENGINE SETTINGS</h2><span class="section-tag">WEB AUDIO API</span></div>
+
+      <div class="settings-grid">
+        <section class="settings-card">
+          <h3>Master & Background Music</h3>
+          <div class="setting-row"><span>Master Audio ON/OFF</span><input type="checkbox" id="audMasterOn"></div>
+          <div class="setting-row"><span>Общая громкость</span><input type="range" id="audMasterVol" min="0" max="1" step="0.05"></div>
+          <div class="setting-row"><span>Фоновая музыка ON/OFF</span><input type="checkbox" id="audMusicOn"></div>
+          <div class="setting-row"><span>Громкость музыки</span><input type="range" id="audMusicVol" min="0" max="1" step="0.05"></div>
+          <div class="setting-row"><span>Авто-смена музыки по зонам</span><input type="checkbox" id="audAutoZone"></div>
+          <div class="setting-row"><span>Повтор / Порядок</span><select id="audLoopMode" class="setting-select"><option value="playlist">Весь плейлист</option><option value="one">Одна композиция</option><option value="shuffle">Случайно</option></select></div>
+        </section>
+
+        <section class="settings-card">
+          <h3>Sound Effects & Reactions</h3>
+          <div class="setting-row"><span>Звуковые эффекты ON/OFF</span><input type="checkbox" id="audSfxOn"></div>
+          <div class="setting-row"><span>Громкость эффектов</span><input type="range" id="audSfxVol" min="0" max="1" step="0.05"></div>
+          <div class="setting-row"><span>Звук при наведении</span><input type="checkbox" id="audHoverSfx"></div>
+          <div class="setting-row"><span>Звук нажатий</span><input type="checkbox" id="audClickSfx"></div>
+          <div class="setting-row"><span>Звуки событий игры</span><input type="checkbox" id="audGameSfx"></div>
+          <div class="sfx-test-grid">
+            <button type="button" class="physics-pill" data-test-sfx="portalEnter">Тест: Портал</button>
+            <button type="button" class="physics-pill" data-test-sfx="achievementUnlocked">Тест: Ачивка</button>
+            <button type="button" class="physics-pill" data-test-sfx="secretFound">Тест: Секрет</button>
+            <button type="button" class="physics-pill" data-test-sfx="glitch">Тест: Глитч</button>
+          </div>
+        </section>
+
+        <section class="settings-card">
+          <h3>Audio Visualizer & Panel</h3>
+          <div class="setting-row"><span>Визуализация ON/OFF</span><input type="checkbox" id="audVisOn"></div>
+          <div class="setting-row"><span>Тип визуализации</span><select id="audVisType" class="setting-select"><option value="bars">Neon Bars</option><option value="wave">Audio Wave</option><option value="spectrum">Spectrum</option><option value="circular">Circular</option></select></div>
+          <div class="setting-row"><span>Цвет</span><input type="color" id="audVisColor"></div>
+          <div class="setting-row"><span>Положение</span><select id="audVisPos" class="setting-select"><option value="dock">Над плеером</option><option value="top">Сверху по центру</option><option value="hero">Справа сверху</option></select></div>
+          <div class="setting-row"><span>Вид аудио-панели</span><select id="audPanelMode" class="setting-select"><option value="compact">Компактная</option><option value="expanded">Расширенная</option><option value="minimal">Минималистичная</option></select></div>
+          <div class="setting-row"><span>Пауза при скрытии вкладки</span><input type="checkbox" id="audTabPause"></div>
+        </section>
+
+        <section class="settings-card">
+          <h3>Custom Audio (MP3 / WAV / OGG)</h3>
+          <input type="file" id="audCustomFile" accept="audio/mpeg,audio/wav,audio/ogg,audio/webm">
+          <div class="custom-audio-list" id="customAudioList"></div>
+        </section>
+      </div>
+
+      <section class="settings-card">
+        <h3>Audio Presets</h3>
+        <div class="audio-preset-row">
+          <button type="button" class="physics-pill" data-audio-preset="immersive">Immersive Universe</button>
+          <button type="button" class="physics-pill" data-audio-preset="peaceful">Peaceful Ambient</button>
+          <button type="button" class="physics-pill" data-audio-preset="neon-energy">Neon Energy</button>
+          <button type="button" class="physics-pill" data-audio-preset="cinematic">Cinematic</button>
+          <button type="button" class="physics-pill" data-audio-preset="minimal-ui">Minimal UI</button>
+          <button type="button" class="physics-pill" data-audio-preset="night">Night Atmosphere</button>
+          <button type="button" class="physics-pill" data-audio-preset="silent">Silent Exploration</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="settings-card">
+      <h3>Пресеты атмосферы и экспорт</h3>
+      <div class="physics-pills"><button type="button" class="physics-pill" data-preset="winter">Winter Night</button><button type="button" class="physics-pill" data-preset="sakura">Sakura Dream</button><button type="button" class="physics-pill" data-preset="neon">Neon Overdrive</button><button type="button" class="physics-pill" data-preset="performance">Pure Performance</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn-secondary" id="btnExportJson" style="padding:8px 14px;">Экспорт JSON</button><button type="button" class="btn-secondary" id="btnResetAll" style="padding:8px 14px;">RESET ALL</button></div>
+    </section>
+  </main>
+
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../js/data.js"></script><script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/lighting.js"></script><script src="../js/settings.js"></script><script src="../js/particles.js"></script><script src="../js/timeTravel.js"></script><script src="../js/atmosphere.js"></script><script src="../js/atmosphereRandomizer.js"></script><script src="../js/screenshotMode.js"></script><script src="../js/console.js"></script>
+  <script src="../js/audioLibrary.js"></script><script src="../js/audioSettings.js"></script><script src="../js/customAudio.js"></script><script src="../js/soundEffects.js"></script><script src="../js/musicPlayer.js"></script><script src="../js/audioVisualizer.js"></script><script src="../js/audioReactions.js"></script><script src="../js/audioEngine.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { Navigation, Lighting, Settings, Atmosphere, AtmosphereRandomizer, ScreenshotMode, RootConsole, AudioSettings, AudioEngine, SoundEffects, CustomAudio, MusicPlayer } = window.GDUniverse;
+      Navigation.init(); Lighting.init(); Atmosphere.init(); RootConsole.init(); AudioEngine.init();
+
+      function syncUi() {
+        const s = Settings.get();
+        document.getElementById('setWeather').value = s.weather;
+        document.getElementById('setParticleCount').value = s.particleCount;
+        document.getElementById('setTimeMode').value = s.timeMode;
+        document.getElementById('setLightMode').value = s.lightMode;
+        document.getElementById('setLightEnabled').checked = s.lightEnabled;
+        document.getElementById('setBgBrightness').value = s.bgBrightness;
+        document.getElementById('setBgBlur').value = s.bgBlur;
+        document.querySelectorAll('[data-lock]').forEach((btn) => btn.classList.toggle('locked', Boolean(s.locks[btn.dataset.lock])));
+
+        const a = AudioSettings.get();
+        document.getElementById('audMasterOn').checked = a.masterEnabled;
+        document.getElementById('audMasterVol').value = a.masterVolume;
+        document.getElementById('audMusicOn').checked = a.musicEnabled;
+        document.getElementById('audMusicVol').value = a.musicVolume;
+        document.getElementById('audAutoZone').checked = a.autoZoneAudio;
+        document.getElementById('audLoopMode').value = a.loopMode;
+        document.getElementById('audSfxOn').checked = a.sfxEnabled;
+        document.getElementById('audSfxVol').value = a.sfxVolume;
+        document.getElementById('audHoverSfx').checked = a.hoverSfx;
+        document.getElementById('audClickSfx').checked = a.clickSfx;
+        document.getElementById('audGameSfx').checked = a.gameSfx;
+        document.getElementById('audVisOn').checked = a.visualizerEnabled;
+        document.getElementById('audVisType').value = a.visualizerType;
+        document.getElementById('audVisColor').value = a.visualizerColor;
+        document.getElementById('audVisPos').value = a.visualizerPosition;
+        document.getElementById('audPanelMode').value = a.panelMode;
+        document.getElementById('audTabPause').checked = a.pauseOnTabHidden;
+        renderCustomAudio();
+      }
+
+      function renderCustomAudio() {
+        const list = CustomAudio.getMeta();
+        const box = document.getElementById('customAudioList');
+        box.innerHTML = list.length === 0 ? '<span class="muted-text" style="font-size:0.8rem;">Нет загруженных треков</span>' : list.map((item) => `
+          <div class="custom-audio-row">
+            <span>${item.title}</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="physics-pill" data-play-custom="${item.id}">▶</button>
+              <button type="button" class="physics-pill" data-del-custom="${item.id}">✕</button>
+            </div>
+          </div>
+        `).join('');
+        box.querySelectorAll('[data-play-custom]').forEach((b) => b.addEventListener('click', () => {
+          const item = CustomAudio.getMeta().find((m) => m.id === b.dataset.playCustom);
+          if (item) { AudioEngine.unlockAudio(); MusicPlayer.playCustomTrack(item); }
+        }));
+        box.querySelectorAll('[data-del-custom]').forEach((b) => b.addEventListener('click', () => {
+          CustomAudio.removeFile(b.dataset.delCustom).then(renderCustomAudio);
+        }));
+      }
+
+      document.getElementById('setWeather').addEventListener('change', (e) => Settings.update({ weather: e.target.value }));
+      document.getElementById('setParticleCount').addEventListener('input', (e) => Settings.update({ particleCount: Number(e.target.value) }));
+      document.getElementById('setTimeMode').addEventListener('change', (e) => Settings.update({ timeMode: e.target.value }));
+      document.getElementById('setLightMode').addEventListener('change', (e) => Settings.update({ lightMode: e.target.value }));
+      document.getElementById('setLightEnabled').addEventListener('change', (e) => Settings.update({ lightEnabled: e.target.checked }));
+      document.getElementById('setBgBrightness').addEventListener('input', (e) => Settings.update({ bgBrightness: Number(e.target.value) }));
+      document.getElementById('setBgBlur').addEventListener('input', (e) => Settings.update({ bgBlur: Number(e.target.value) }));
+      document.querySelectorAll('[data-lock]').forEach((btn) => btn.addEventListener('click', () => {
+        const s = Settings.get(); s.locks[btn.dataset.lock] = !s.locks[btn.dataset.lock]; Settings.update({ locks: s.locks }); syncUi();
+      }));
+
+      // Audio listeners
+      document.getElementById('audMasterOn').addEventListener('change', (e) => AudioSettings.update({ masterEnabled: e.target.checked }));
+      document.getElementById('audMasterVol').addEventListener('input', (e) => AudioSettings.update({ masterVolume: Number(e.target.value) }));
+      document.getElementById('audMusicOn').addEventListener('change', (e) => AudioSettings.update({ musicEnabled: e.target.checked }));
+      document.getElementById('audMusicVol').addEventListener('input', (e) => AudioSettings.update({ musicVolume: Number(e.target.value) }));
+      document.getElementById('audAutoZone').addEventListener('change', (e) => AudioSettings.update({ autoZoneAudio: e.target.checked }));
+      document.getElementById('audLoopMode').addEventListener('change', (e) => AudioSettings.update({ loopMode: e.target.value }));
+      document.getElementById('audSfxOn').addEventListener('change', (e) => AudioSettings.update({ sfxEnabled: e.target.checked }));
+      document.getElementById('audSfxVol').addEventListener('input', (e) => AudioSettings.update({ sfxVolume: Number(e.target.value) }));
+      document.getElementById('audHoverSfx').addEventListener('change', (e) => AudioSettings.update({ hoverSfx: e.target.checked }));
+      document.getElementById('audClickSfx').addEventListener('change', (e) => AudioSettings.update({ clickSfx: e.target.checked }));
+      document.getElementById('audGameSfx').addEventListener('change', (e) => AudioSettings.update({ gameSfx: e.target.checked }));
+      document.getElementById('audVisOn').addEventListener('change', (e) => AudioSettings.update({ visualizerEnabled: e.target.checked }));
+      document.getElementById('audVisType').addEventListener('change', (e) => AudioSettings.update({ visualizerType: e.target.value }));
+      document.getElementById('audVisColor').addEventListener('input', (e) => AudioSettings.update({ visualizerColor: e.target.value }));
+      document.getElementById('audVisPos').addEventListener('change', (e) => AudioSettings.update({ visualizerPosition: e.target.value }));
+      document.getElementById('audPanelMode').addEventListener('change', (e) => AudioSettings.update({ panelMode: e.target.value }));
+      document.getElementById('audTabPause').addEventListener('change', (e) => AudioSettings.update({ pauseOnTabHidden: e.target.checked }));
+
+      document.querySelectorAll('[data-test-sfx]').forEach((btn) => btn.addEventListener('click', () => {
+        if (!AudioSettings.get().audioUnlockedByUser) AudioEngine.unlockAudio();
+        SoundEffects.play(btn.dataset.testSfx);
+      }));
+      document.querySelectorAll('[data-audio-preset]').forEach((btn) => btn.addEventListener('click', () => {
+        AudioSettings.applyPreset(btn.dataset.audioPreset); syncUi(); Navigation.showToast(`Аудио-профиль "${btn.textContent}" применён!`);
+      }));
+      document.getElementById('audCustomFile').addEventListener('change', async (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        try {
+          await CustomAudio.addFile(file, file.name, 'CUSTOM', 'music');
+          Navigation.showToast('Аудиофайл сохранён локально!');
+          renderCustomAudio();
+        } catch (err) { Navigation.showToast(err.message); }
+      });
+
+      document.getElementById('setCustomBgFile').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        if (file.size > 5 * 1024 * 1024) return Navigation.showToast('Файл слишком большой (макс. 5 МБ).');
+        const reader = new FileReader();
+        reader.onload = () => Settings.saveCustomBg(reader.result).then(() => Navigation.showToast('Фон применён!'));
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('btnClearBg').addEventListener('click', () => { Settings.clearCustomBg(); Navigation.showToast('Пользовательский фон удалён.'); });
+      const PRESETS = {
+        winter: { weather: 'snow', timeMode: 'night', lightMode: 'soft', particleCount: 70 },
+        sakura: { weather: 'sakura', timeMode: 'sunset', lightMode: 'aurora', particleCount: 60 },
+        neon: { weather: 'stars', timeMode: 'night', lightMode: 'neon', particleCount: 55 },
+        performance: { weather: 'none', lightEnabled: false, particleCount: 10 }
+      };
+      document.querySelectorAll('[data-preset]').forEach((btn) => btn.addEventListener('click', () => {
+        Settings.update(PRESETS[btn.dataset.preset]); syncUi(); Navigation.showToast(`Пресет "${btn.textContent}" применён!`);
+      }));
+      document.getElementById('btnRandomizeAtmo').addEventListener('click', () => { AtmosphereRandomizer.randomize(); syncUi(); });
+      document.getElementById('btnEnterScreenshot').addEventListener('click', () => ScreenshotMode.enter());
+      document.getElementById('btnExportJson').addEventListener('click', () => { navigator.clipboard?.writeText(Settings.exportJson()); Navigation.showToast('JSON настроек скопирован в буфер обмена!'); });
+      document.getElementById('btnResetAll').addEventListener('click', () => { Settings.resetAll(); syncUi(); Navigation.showToast('Все настройки сброшены.'); });
+      syncUi();
+    });
+  </script>
+</body>
+</html>

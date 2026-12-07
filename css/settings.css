@@ -1,0 +1,29 @@
+.settings-main { max-width: 1180px; margin: 0 auto; padding: 96px 24px 80px; display: flex; flex-direction: column; gap: 24px; }
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+.settings-card {
+  background: var(--glass-bg); backdrop-filter: blur(14px); border: 1px solid var(--glass-border);
+  border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+}
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.9rem; }
+.setting-row input[type="range"] { accent-color: var(--zone-primary); width: 140px; }
+.setting-select { background: rgba(7, 9, 19, 0.9); border: 1px solid rgba(255, 255, 255, 0.2); color: var(--text-main); padding: 7px 10px; border-radius: 8px; font-family: var(--font-body); }
+.lock-toggle {
+  font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 8px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text-muted); cursor: pointer;
+}
+.lock-toggle.locked { border-color: var(--neon-gold); color: var(--neon-gold); background: rgba(255, 208, 0, 0.12); }
+
+body.screenshot-mode .hud-header,
+body.screenshot-mode .site-footer,
+body.screenshot-mode .root-trigger-btn,
+body.screenshot-mode .toast-container,
+body.screenshot-mode .settings-main,
+body.screenshot-mode .universe-hub {
+  opacity: 0 !important; pointer-events: none !important; transition: opacity 0.35s ease;
+}
+body.screenshot-mode.hide-cursor { cursor: none !important; }
+.screenshot-dock {
+  position: fixed; bottom: 18px; right: 18px; background: rgba(7, 9, 19, 0.92);
+  border: 1px solid var(--neon-cyan); border-radius: 12px; padding: 12px 16px;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; z-index: 500;
+}

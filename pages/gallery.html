@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Галерея — GD Digital Universe</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
+  <style>.gal-main{max-width:1180px;margin:0 auto;padding:96px 24px 80px;display:flex;flex-direction:column;gap:24px}.gal-art{height:190px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}.gal-art img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}.glass-card:hover .gal-art img{transform:scale(1.06)}</style>
+  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css">
+</head>
+<body class="theme-neon-city">
+  <div class="bg-grid"></div>
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left"><a href="../index.html" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a></div>
+    <nav class="hud-nav" id="hudNav"><a href="../index.html" class="nav-link">Главная</a><a href="map.html" class="nav-link">Карта мира</a><a href="demonlist.html" class="nav-link nav-demon">Demon Archive</a><a href="gallery.html" class="nav-link active">Галерея</a></nav>
+    <div class="hud-right"><button type="button" class="btn-burger" id="btnBurger"><span></span><span></span><span></span></button></div>
+  </header>
+  <main class="gal-main"><div class="section-head"><h1>Галерея цифровых миров</h1><span class="section-tag">ORIGINAL ART</span></div><div class="cards-grid" id="galleryGrid"></div></main>
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box" style="max-width:760px;"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">GALLERY</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+  <script src="../js/data.js"></script><script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/settings.js"></script><script src="../js/particles.js"></script><script src="../js/timeTravel.js"></script><script src="../js/atmosphere.js"></script><script src="../js/console.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { Navigation, Atmosphere, RootConsole } = window.GDUniverse;
+      Navigation.init(); Atmosphere.init(); RootConsole.init();
+      const works = [
+        { title: 'Digital Portal // Sector 01', img: '../images/hero/portal-bg.jpg', desc: 'Входной портал в цифровую вселенную.' },
+        { title: 'Geometry Core Monolith', img: '../images/zones/geometry-core.jpg', desc: 'Световая композиция центрального ядра.' },
+        { title: 'Neon City Skyline', img: '../images/zones/neon-city.jpg', desc: 'Парящие платформы неонового мегаполиса.' },
+        { title: 'Lost Dimension Glitch', img: '../images/gallery/lost-dimension.jpg', desc: 'Визуализация сбоя в неизвестном секторе.' }
+      ];
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = works.map((w, i) => `<article class="glass-card" data-gal="${i}" style="cursor:pointer;"><div class="gal-art"><img src="${w.img}" alt="${w.title}" loading="lazy"></div><h3>${w.title}</h3><p>${w.desc}</p></article>`).join('');
+      grid.querySelectorAll('[data-gal]').forEach((card) => card.addEventListener('click', () => {
+        const w = works[Number(card.dataset.gal)];
+        Navigation.openModal('ПОЛНОЭКРАННЫЙ ПРОСМОТР', w.title, `<img src="${w.img}" alt="${w.title}" style="width:100%;border-radius:10px;margin-bottom:12px;"><p>${w.desc}</p>`);
+      }));
+    });
+  </script>
+  <script src="../js/audioLibrary.js"></script><script src="../js/audioSettings.js"></script><script src="../js/customAudio.js"></script><script src="../js/soundEffects.js"></script><script src="../js/musicPlayer.js"></script><script src="../js/audioVisualizer.js"></script><script src="../js/audioReactions.js"></script><script src="../js/audioEngine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{if(window.GDUniverse.AudioEngine)window.GDUniverse.AudioEngine.init();});</script>
+</body>
+</html>

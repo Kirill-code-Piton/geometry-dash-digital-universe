@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Головоломки — GD Digital Universe</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/game.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css">
+</head>
+<body class="theme-portal">
+  <div class="bg-grid"></div>
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left"><a href="../index.html" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a></div>
+    <nav class="hud-nav" id="hudNav"><a href="../index.html" class="nav-link">Главная</a><a href="map.html" class="nav-link">Карта мира</a><a href="achievements.html" class="nav-link">Достижения</a><a href="puzzles.html" class="nav-link active">Головоломки</a><a href="inventory.html" class="nav-link">Инвентарь</a><a href="access.html" class="nav-link">Допуск</a></nav>
+    <div class="hud-right"><button type="button" class="btn-burger" id="btnBurger"><span></span><span></span><span></span></button></div>
+  </header>
+  <main class="game-main"><div class="section-head"><h1>Центр головоломок</h1><span class="section-tag">БЕЗ ЛИМИТА ВРЕМЕНИ</span></div><div id="puzzlesContainer" style="display:flex;flex-direction:column;gap:20px;"></div></main>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="../js/data.js"></script><script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/settings.js"></script><script src="../js/particles.js"></script><script src="../js/timeTravel.js"></script><script src="../js/atmosphere.js"></script><script src="../js/achievements.js"></script><script src="../js/puzzles.js"></script><script src="../js/console.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { Navigation, Storage, Puzzles, Achievements, Atmosphere, RootConsole } = window.GDUniverse;
+      Navigation.init(); Atmosphere.init(); RootConsole.init();
+      function render() {
+        const s = Storage.getState();
+        const container = document.getElementById('puzzlesContainer');
+        container.innerHTML = Puzzles.ITEMS.map((p) => {
+          const solved = s.solvedPuzzles.includes(p.id);
+          const visualRhythm = p.id === 'puz-rhythm' ? `<div class="rhythm-seq"><div class="pulse-node high">H</div><div class="pulse-node low">L</div><div class="pulse-node high">H</div><div class="pulse-node low">L</div><div class="pulse-node missing">?</div><div class="pulse-node low">L</div></div>` : '';
+          const inputHtml = solved ? `<p style="color:var(--neon-mint);font-weight:700;">✓ Решено! Награда в инвентаре: ${p.rewardItem.name}</p>` :
+            p.type === 'choice' ? `<div class="puzzle-options">${p.options.map((opt) => `<button type="button" class="physics-pill" data-solve-id="${p.id}" data-ans="${opt}">${opt}</button>`).join('')}</div>` :
+            `<div class="puzzle-input-row"><input type="text" id="inp-${p.id}" placeholder="Введите ответ..." style="background:rgba(7,9,19,0.85);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:8px 12px;border-radius:8px;"><button type="button" class="btn-primary" data-solve-text="${p.id}" style="padding:8px 18px;">Проверить</button></div>`;
+          return `<article class="puzzle-card ${solved ? 'is-solved' : ''}"><div class="section-head"><span class="card-tag">${p.category}</span><button type="button" class="card-link" data-hint="${p.hint}">Показать подсказку</button></div><h3>${p.title}</h3><p class="muted-text">${p.question}</p>${visualRhythm}${inputHtml}</article>`;
+        }).join('');
+        container.querySelectorAll('[data-hint]').forEach((btn) => btn.addEventListener('click', () => Navigation.showToast(`💡 Подсказка: ${btn.dataset.hint}`)));
+        container.querySelectorAll('[data-solve-id]').forEach((btn) => btn.addEventListener('click', () => checkAnswer(btn.dataset.solveId, btn.dataset.ans)));
+        container.querySelectorAll('[data-solve-text]').forEach((btn) => btn.addEventListener('click', () => checkAnswer(btn.dataset.solveText, document.getElementById(`inp-${btn.dataset.solveText}`).value.trim())));
+      }
+      function checkAnswer(id, userAnswer) {
+        const puzzle = Puzzles.ITEMS.find((p) => p.id === id);
+        if (!puzzle) return;
+        if (userAnswer.toUpperCase() === puzzle.answer.toUpperCase()) {
+          const s = Storage.getState();
+          if (!s.solvedPuzzles.includes(id)) {
+            s.solvedPuzzles.push(id);
+            Storage.addItem(puzzle.rewardItem.id, puzzle.rewardItem.name);
+            Storage.addLog(`Решена головоломка: ${puzzle.title}`);
+            Storage.recalculateAccess(); Achievements.checkAutoUnlocks();
+            Navigation.showToast(`✓ Верно! Получен предмет: ${puzzle.rewardItem.name}`);
+            render();
+          }
+        } else Navigation.showToast('Неверный ответ. Попробуйте ещё раз или откройте подсказку.');
+      }
+      render();
+    });
+  </script>
+  <script src="../js/audioLibrary.js"></script><script src="../js/audioSettings.js"></script><script src="../js/customAudio.js"></script><script src="../js/soundEffects.js"></script><script src="../js/musicPlayer.js"></script><script src="../js/audioVisualizer.js"></script><script src="../js/audioReactions.js"></script><script src="../js/audioEngine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{if(window.GDUniverse.AudioEngine)window.GDUniverse.AudioEngine.init();});</script>
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+</body>
+</html>

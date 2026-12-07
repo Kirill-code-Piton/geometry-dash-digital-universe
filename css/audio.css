@@ -1,0 +1,182 @@
+/* =========================================
+   AUDIO CONTROL PANEL & MUSIC LIBRARY
+   ========================================= */
+
+.audio-panel {
+  position: fixed;
+  bottom: 18px;
+  left: 58px;
+  z-index: 160;
+  background: rgba(10, 14, 30, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--zone-primary, #00f0ff);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+  max-width: calc(100vw - 80px);
+  transition: all 0.3s ease;
+}
+
+.audio-panel.mode-minimal {
+  padding: 7px 10px;
+  gap: 8px;
+}
+
+.audio-panel.mode-minimal .audio-meta,
+.audio-panel.mode-minimal .audio-progress-wrap,
+.audio-panel.mode-minimal .audio-vol-wrap {
+  display: none;
+}
+
+.audio-panel.mode-expanded {
+  flex-direction: column;
+  align-items: stretch;
+  width: 340px;
+  padding: 16px;
+}
+
+.audio-cover {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--zone-primary, #00f0ff);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(255, 0, 127, 0.25));
+}
+
+.audio-meta {
+  min-width: 120px;
+  max-width: 175px;
+  overflow: hidden;
+}
+
+.audio-track-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-main);
+}
+
+.audio-track-author {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.audio-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.audio-btn:hover {
+  border-color: var(--zone-primary, #00f0ff);
+  color: var(--zone-primary, #00f0ff);
+}
+
+.audio-btn.is-primary {
+  background: var(--zone-primary, #00f0ff);
+  color: #050814;
+  border-color: var(--zone-primary, #00f0ff);
+  font-weight: 700;
+}
+
+.audio-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 110px;
+}
+
+.audio-range {
+  accent-color: var(--zone-primary, #00f0ff);
+  cursor: pointer;
+  height: 4px;
+}
+
+.audio-vol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.audio-enable-banner {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(0, 255, 157, 0.14));
+  border: 1px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+/* Музыкальная библиотека в модалке */
+.library-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 55vh;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.library-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.library-item.is-playing {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+}
+
+body.screenshot-mode .audio-panel {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 768px) {
+  .audio-panel {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+    justify-content: space-between;
+  }
+  .audio-progress-wrap,
+  .audio-vol-wrap {
+    display: none;
+  }
+}

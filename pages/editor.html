@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактор геометрии — GD Digital Universe</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
+  <style>.editor-wrap{max-width:1180px;margin:0 auto;padding:96px 24px 80px;display:flex;flex-direction:column;gap:20px}.editor-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--glass-bg);padding:14px;border-radius:12px;border:1px solid var(--glass-border)}.editor-board{width:100%;height:420px;background:rgba(7,9,19,.9);border:1px solid var(--neon-cyan);border-radius:14px;position:relative;overflow:hidden;background-image:linear-gradient(rgba(0,240,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.08) 1px,transparent 1px);background-size:40px 40px;cursor:crosshair}.ed-obj{position:absolute;transform:translate(-50%,-50%);cursor:pointer}.ed-block{width:38px;height:38px;border:2px solid;background:rgba(255,255,255,.08)}.ed-spike{width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:36px solid}.ed-portal{width:22px;height:56px;border-radius:999px;border:3px solid;box-shadow:0 0 14px currentColor}</style>
+  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css">
+</head>
+<body class="theme-portal">
+  <div class="bg-grid"></div>
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left"><a href="../index.html" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a></div>
+    <nav class="hud-nav" id="hudNav"><a href="../index.html" class="nav-link">Главная</a><a href="map.html" class="nav-link">Карта мира</a><a href="demonlist.html" class="nav-link nav-demon">Demon Archive</a><a href="editor.html" class="nav-link active">Редактор</a><a href="gallery.html" class="nav-link">Галерея</a></nav>
+    <div class="hud-right"><button type="button" class="btn-burger" id="btnBurger"><span></span><span></span><span></span></button></div>
+  </header>
+  <main class="editor-wrap">
+    <div class="section-head"><h1>Учебный мини-редактор геометрии</h1><span class="section-tag">DEMO EDITOR</span></div>
+    <div class="editor-toolbar">
+      <button type="button" class="physics-pill active" data-tool="block">Блок</button>
+      <button type="button" class="physics-pill" data-tool="spike">Шип</button>
+      <button type="button" class="physics-pill" data-tool="portal">Портал</button>
+      <input type="color" id="edColor" value="#00f0ff">
+      <button type="button" class="btn-secondary" id="btnSaveScene" style="padding:8px 14px;">Сохранить локально</button>
+      <button type="button" class="btn-secondary" id="btnClearScene" style="padding:8px 14px;">Очистить</button>
+    </div>
+    <div class="editor-board" id="editorBoard"></div>
+  </main>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="../js/data.js"></script><script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/settings.js"></script><script src="../js/particles.js"></script><script src="../js/timeTravel.js"></script><script src="../js/atmosphere.js"></script><script src="../js/console.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { Navigation, Atmosphere, RootConsole } = window.GDUniverse;
+      Navigation.init(); Atmosphere.init(); RootConsole.init();
+      const KEY = 'gd_mini_editor_scene', board = document.getElementById('editorBoard'), colorInput = document.getElementById('edColor');
+      let currentTool = 'block', items = JSON.parse(localStorage.getItem(KEY) || '[]');
+      document.querySelectorAll('[data-tool]').forEach((btn) => btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-tool]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active'); currentTool = btn.dataset.tool;
+      }));
+      function render() {
+        board.innerHTML = '';
+        items.forEach((item, idx) => {
+          const el = document.createElement('div');
+          el.className = `ed-obj ed-${item.type}`;
+          el.style.left = `${item.x}px`; el.style.top = `${item.y}px`; el.style.color = item.color;
+          if (item.type === 'spike') el.style.borderBottomColor = item.color; else el.style.borderColor = item.color;
+          el.addEventListener('click', (e) => { e.stopPropagation(); items.splice(idx, 1); render(); });
+          board.appendChild(el);
+        });
+      }
+      board.addEventListener('click', (e) => {
+        const rect = board.getBoundingClientRect();
+        items.push({ type: currentTool, x: Math.round((e.clientX - rect.left) / 20) * 20, y: Math.round((e.clientY - rect.top) / 20) * 20, color: colorInput.value });
+        render();
+      });
+      document.getElementById('btnSaveScene').addEventListener('click', () => { localStorage.setItem(KEY, JSON.stringify(items)); Navigation.showToast('Композиция сохранена в браузере!'); });
+      document.getElementById('btnClearScene').addEventListener('click', () => { items = []; localStorage.removeItem(KEY); render(); });
+      render();
+    });
+  </script>
+  <script src="../js/audioLibrary.js"></script><script src="../js/audioSettings.js"></script><script src="../js/customAudio.js"></script><script src="../js/soundEffects.js"></script><script src="../js/musicPlayer.js"></script><script src="../js/audioVisualizer.js"></script><script src="../js/audioReactions.js"></script><script src="../js/audioEngine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{if(window.GDUniverse.AudioEngine)window.GDUniverse.AudioEngine.init();});</script>
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+</body>
+</html>

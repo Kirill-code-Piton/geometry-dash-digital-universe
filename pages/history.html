@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>История Geometry Dash — GD Digital Universe</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
+  <style>.timeline-wrap{max-width:920px;margin:0 auto;padding:100px 24px 80px;display:flex;flex-direction:column;gap:24px}.timeline-item{border-left:3px solid var(--zone-primary);padding:18px 22px;background:var(--glass-bg);border-radius:0 14px 14px 0}.timeline-year{font-family:var(--font-mono);color:var(--neon-mint);font-size:.85rem}</style>
+  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css">
+</head>
+<body class="theme-core">
+  <div class="bg-grid"></div><div class="geo-world-layer" id="geoWorldLayer"></div>
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left"><a href="../index.html" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a></div>
+    <nav class="hud-nav" id="hudNav"><a href="../index.html" class="nav-link">Главная</a><a href="map.html" class="nav-link">Карта мира</a><a href="demonlist.html" class="nav-link nav-demon">Demon Archive</a><a href="history.html" class="nav-link active">История</a><a href="mechanics.html" class="nav-link">Механики</a><a href="editor.html" class="nav-link">Редактор</a></nav>
+    <div class="hud-right"><button type="button" class="btn-burger" id="btnBurger"><span></span><span></span><span></span></button></div>
+  </header>
+  <main class="timeline-wrap">
+    <div class="section-head"><h1>Хронология Geometry Dash</h1><span class="section-tag">OFFICIAL TIMELINE</span></div>
+    <article class="timeline-item reveal-on-scroll"><span class="timeline-year">13 АВГУСТА 2013 · ВЕРСИЯ 1.0</span><h3>Рождение игры</h3><p class="muted-text">Шведский разработчик Роберт Топала (RobTop) выпустил первую версию Geometry Dash с базовыми уровнями (Stereo Madness — Jumper) и простым редактором.</p></article>
+    <article class="timeline-item reveal-on-scroll"><span class="timeline-year">2014 · ВЕРСИИ 1.6 — 1.9</span><h3>Появление Demon-уровней, Волны и Newgrounds</h3><p class="muted-text">В 1.6 добавлен первый официальный Demon — Clubstep. В 1.9 появился режим Волны (Wave) и поддержка пользовательской музыки с Newgrounds.</p></article>
+    <article class="timeline-item reveal-on-scroll"><span class="timeline-year">2015 · ВЕРСИЯ 2.0</span><h3>Эпоха триггеров и Робота</h3><p class="muted-text">Добавлен режим Робота, двигающиеся объекты (Move Triggers) и пользовательские монеты.</p></article>
+    <article class="timeline-item reveal-on-scroll"><span class="timeline-year">2017 · ВЕРСИЯ 2.1</span><h3>Паук, Gauntlets и Ежедневные уровни</h3><p class="muted-text">Появился режим Паука, система испытаний Gauntlets и сундуки с наградами.</p></article>
+    <article class="timeline-item reveal-on-scroll"><span class="timeline-year">ДЕКАБРЬ 2023 · ВЕРСИЯ 2.2</span><h3>Режим Платформера и Swing</h3><p class="muted-text">Крупнейшее обновление: добавлен свободный режим Platformer, новый режим Swing, управление камерой и шейдеры.</p></article>
+  </main>
+  <script src="../js/data.js"></script><script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/worldPhysics.js"></script><script src="../js/settings.js"></script><script src="../js/particles.js"></script><script src="../js/timeTravel.js"></script><script src="../js/atmosphere.js"></script><script src="../js/animations.js"></script><script src="../js/console.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{const g=window.GDUniverse;g.Navigation.init();g.WorldPhysics.init();g.Atmosphere.init();g.Animations.init();g.RootConsole.init();});</script>
+  <script src="../js/audioLibrary.js"></script><script src="../js/audioSettings.js"></script><script src="../js/customAudio.js"></script><script src="../js/soundEffects.js"></script><script src="../js/musicPlayer.js"></script><script src="../js/audioVisualizer.js"></script><script src="../js/audioReactions.js"></script><script src="../js/audioEngine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{if(window.GDUniverse.AudioEngine)window.GDUniverse.AudioEngine.init();});</script>
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+</body>
+</html>

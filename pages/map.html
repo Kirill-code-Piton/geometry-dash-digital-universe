@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карта Вселенной — GD Digital Universe</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/map.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css">
+</head>
+<body class="theme-core map-page-body">
+  <div class="mouse-light-layer mode-soft" id="mouseLightLayer" aria-hidden="true"><div class="mouse-light-orb" id="mouseLightPrimary"></div><div class="mouse-light-orb secondary-orb" id="mouseLightSecondary"></div></div>
+  <div class="geo-world-layer" id="geoWorldLayer" aria-hidden="true"></div>
+  <div class="world-transition-overlay" id="worldTransitionOverlay" aria-hidden="true"><div class="transition-vortex"></div><div class="transition-label" id="transitionLabel">ENTERING // SECTOR</div></div>
+
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left"><a href="../index.html" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a><div class="hud-status-pill"><span class="status-dot"></span><span id="currentPhysicsLabel">GEOMETRY CORE · Stable Physics</span></div></div>
+    <nav class="hud-nav" id="hudNav"><a href="../index.html" class="nav-link">Главная</a><a href="map.html" class="nav-link active">Карта мира</a><a href="demonlist.html" class="nav-link nav-demon">Demon Archive</a><a href="settings.html" class="nav-link">Настройки</a></nav>
+    <div class="hud-right"><button type="button" class="btn-icon" id="btnImmersion">⛶</button><button type="button" class="btn-burger" id="btnBurger"><span></span><span></span><span></span></button></div>
+  </header>
+  <button type="button" class="btn-exit-immersion hidden" id="btnExitImmersion">Выйти из режима погружения (ESC)</button>
+
+  <main class="map-workspace" id="mapWorkspace"><div class="map-canvas" id="mapCanvas"><svg class="map-routes-svg" id="mapRoutesSvg" viewBox="0 0 2200 1500"></svg></div></main>
+  <div class="map-quick-nav" id="mapQuickNav"></div>
+  <div class="map-controls"><button type="button" class="map-ctrl-btn" id="btnZoomIn">+</button><button type="button" class="map-ctrl-btn" id="btnZoomOut">−</button><button type="button" class="map-ctrl-btn" id="btnResetCam">⌖</button></div>
+  <div class="map-legend"><div class="legend-item"><span class="legend-dot dot-visited"></span> Изучено</div><div class="legend-item"><span class="legend-dot dot-new"></span> Не исследовано</div><div class="legend-item"><span class="legend-dot dot-secret"></span> Секретный сектор</div></div>
+
+  <aside class="zone-inspector hidden-panel" id="zoneInspector">
+    <button type="button" class="inspector-close" id="inspectorClose">✕</button>
+    <div class="inspector-badge" id="inspectorSector">SECTOR</div><h2 class="inspector-title" id="inspectorTitle"></h2><p class="muted-text" id="inspectorDesc"></p>
+    <div class="neon-divider"></div><h3>Точки интереса</h3><ul class="inspector-poi-list" id="inspectorPoiList"></ul>
+  </aside>
+  <div class="map-hover-tooltip hidden" id="mapTooltip"></div>
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../js/data.js"></script><script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/lighting.js"></script><script src="../js/worldPhysics.js"></script><script src="../js/settings.js"></script><script src="../js/particles.js"></script><script src="../js/timeTravel.js"></script><script src="../js/atmosphere.js"></script><script src="../js/console.js"></script><script src="../js/map.js"></script>
+  <script src="../js/audioLibrary.js"></script><script src="../js/audioSettings.js"></script><script src="../js/customAudio.js"></script><script src="../js/soundEffects.js"></script><script src="../js/musicPlayer.js"></script><script src="../js/audioVisualizer.js"></script><script src="../js/audioReactions.js"></script><script src="../js/audioEngine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{if(window.GDUniverse.AudioEngine)window.GDUniverse.AudioEngine.init();});</script>
+</body>
+</html>

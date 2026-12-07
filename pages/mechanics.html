@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Механики и сложность — GD Digital Universe</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
+  <style>.mech-main{max-width:1180px;margin:0 auto;padding:96px 24px 80px;display:flex;flex-direction:column;gap:36px}.demo-stage{height:110px;border:1px solid rgba(0,240,255,.25);border-radius:10px;position:relative;overflow:hidden;background:rgba(7,9,19,.8);margin:10px 0}.demo-actor{width:26px;height:26px;position:absolute;left:24px;bottom:16px;border:2px solid #00f0ff;background:rgba(0,240,255,.25)}.anim-cube{animation:demoCube 2.2s infinite ease-in-out}.anim-ship{border-radius:4px 14px 14px 4px;border-color:#ff007f;animation:demoShip 2.6s infinite ease-in-out}.anim-ball{border-radius:50%;border-color:#ffd000;animation:demoBall 2.4s infinite ease-in-out}.anim-wave{width:0;height:0;background:none;border:none;border-left:22px solid #00ff9d;border-top:12px solid transparent;border-bottom:12px solid transparent;animation:demoShip 1.6s infinite linear}@keyframes demoCube{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(160px,-52px) rotate(180deg)}}@keyframes demoShip{0%,100%{transform:translate(0,-10px)}50%{transform:translate(160px,-58px)}}@keyframes demoBall{0%,100%{transform:translate(0,0)}50%{transform:translate(160px,-62px)}}</style>
+  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css">
+</head>
+<body class="theme-core">
+  <div class="bg-grid"></div><div class="geo-world-layer" id="geoWorldLayer"></div>
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left"><a href="../index.html" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a></div>
+    <nav class="hud-nav" id="hudNav"><a href="../index.html" class="nav-link">Главная</a><a href="map.html" class="nav-link">Карта мира</a><a href="demonlist.html" class="nav-link nav-demon">Demon Archive</a><a href="history.html" class="nav-link">История</a><a href="mechanics.html" class="nav-link active">Механики</a><a href="editor.html" class="nav-link">Редактор</a></nav>
+    <div class="hud-right"><button type="button" class="btn-burger" id="btnBurger"><span></span><span></span><span></span></button></div>
+  </header>
+  <main class="mech-main">
+    <div class="section-head"><h1>Игровые режимы и физика</h1><span class="section-tag">MECHANICS</span></div>
+    <div class="cards-grid">
+      <article class="glass-card"><h3>Куб (Cube)</h3><div class="demo-stage"><div class="demo-actor anim-cube"></div></div><p>Базовый режим: одиночный прыжок по нажатию или удержание для серии прыжков.</p></article>
+      <article class="glass-card"><h3>Корабль (Ship)</h3><div class="demo-stage"><div class="demo-actor anim-ship"></div></div><p>Плавный набор высоты при удержании кнопки и снижение при отпускании.</p></article>
+      <article class="glass-card"><h3>Шар (Ball)</h3><div class="demo-stage"><div class="demo-actor anim-ball"></div></div><p>Каждое нажатие на поверхности мгновенно меняет гравитацию на противоположную.</p></article>
+      <article class="glass-card"><h3>Волна (Wave)</h3><div class="demo-stage"><div class="demo-actor anim-wave"></div></div><p>Резкое движение вверх/вниз под углом 45°, требующее высокой точности.</p></article>
+    </div>
+    <div class="section-head"><h2>Категории сложности уровней</h2><span class="section-tag">DIFFICULTY</span></div>
+    <div class="levels-grid">
+      <div class="level-card"><span class="level-diff">1★</span><strong>Auto</strong><span class="level-meta">Уровень проходится сам</span></div>
+      <div class="level-card"><span class="level-diff">2★ — 3★</span><strong>Easy / Normal</strong><span class="level-meta">Базовый ритм и прыжки</span></div>
+      <div class="level-card"><span class="level-diff">4★ — 7★</span><strong>Hard / Harder</strong><span class="level-meta">Смена режимов и сфер</span></div>
+      <div class="level-card"><span class="level-diff">8★ — 9★</span><strong>Insane</strong><span class="level-meta">Высокая скорость и тайминги</span></div>
+      <div class="level-card" style="border-color:#ff2a4b;"><span class="level-diff" style="color:#ff2a4b;">10★</span><strong>Demon (Easy → Extreme)</strong><span class="level-meta">Высший уровень мастерства</span></div>
+    </div>
+  </main>
+  <script src="../js/data.js"></script><script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/worldPhysics.js"></script><script src="../js/settings.js"></script><script src="../js/particles.js"></script><script src="../js/timeTravel.js"></script><script src="../js/atmosphere.js"></script><script src="../js/animations.js"></script><script src="../js/console.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{const g=window.GDUniverse;g.Navigation.init();g.WorldPhysics.init();g.Atmosphere.init();g.Animations.init();g.RootConsole.init();});</script>
+  <script src="../js/audioLibrary.js"></script><script src="../js/audioSettings.js"></script><script src="../js/customAudio.js"></script><script src="../js/soundEffects.js"></script><script src="../js/musicPlayer.js"></script><script src="../js/audioVisualizer.js"></script><script src="../js/audioReactions.js"></script><script src="../js/audioEngine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{if(window.GDUniverse.AudioEngine)window.GDUniverse.AudioEngine.init();});</script>
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+</body>
+</html>

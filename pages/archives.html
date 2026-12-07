@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Секретные архивы — THE LOST DIMENSION</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css">
+</head>
+<body class="theme-unknown">
+  <div class="bg-grid"></div>
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left"><a href="../index.html" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a></div>
+    <nav class="hud-nav" id="hudNav"><a href="../index.html" class="nav-link">Главная</a><a href="map.html" class="nav-link">Карта мира</a><a href="puzzles.html" class="nav-link">Головоломки</a><a href="inventory.html" class="nav-link">Инвентарь</a><a href="archives.html" class="nav-link active">Архивы</a></nav>
+    <div class="hud-right"><button type="button" class="btn-burger" id="btnBurger"><span></span><span></span><span></span></button></div>
+  </header>
+  <main style="max-width:960px;margin:0 auto;padding:96px 24px 80px;display:flex;flex-direction:column;gap:20px;">
+    <div class="section-head"><h1>THE LOST DIMENSION</h1><span class="section-tag tag-secret">ВЫМЫШЛЕННЫЙ ФАНАТСКИЙ СЮЖЕТ</span></div>
+    <div id="storyChapters" style="display:flex;flex-direction:column;gap:16px;"></div>
+  </main>
+  <script src="../js/data.js"></script><script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/settings.js"></script><script src="../js/particles.js"></script><script src="../js/timeTravel.js"></script><script src="../js/atmosphere.js"></script><script src="../js/story.js"></script><script src="../js/console.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { Navigation, Storage, Story, Atmosphere, RootConsole } = window.GDUniverse;
+      Navigation.init(); Atmosphere.init(); RootConsole.init();
+      const s = Storage.getState();
+      document.getElementById('storyChapters').innerHTML = Story.CHAPTERS.map((ch) => {
+        const open = ch.checkUnlocked(s);
+        return `<article class="glass-card" style="border-color:${open ? 'var(--neon-mint)' : 'rgba(255,255,255,0.12)'};"><div class="section-head"><h3>${ch.title}</h3><span class="section-tag">${open ? 'РАСШИФРОВАНО' : 'ЗАКРЫТО'}</span></div><p class="muted-text">${open ? ch.content : `Условие открытия: ${ch.reqText}`}</p></article>`;
+      }).join('');
+    });
+  </script>
+  <script src="../js/audioLibrary.js"></script><script src="../js/audioSettings.js"></script><script src="../js/customAudio.js"></script><script src="../js/soundEffects.js"></script><script src="../js/musicPlayer.js"></script><script src="../js/audioVisualizer.js"></script><script src="../js/audioReactions.js"></script><script src="../js/audioEngine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{if(window.GDUniverse.AudioEngine)window.GDUniverse.AudioEngine.init();});</script>
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+</body>
+</html>

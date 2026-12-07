@@ -1,0 +1,10 @@
+.atmosphere-bg-layer {
+  position: fixed; inset: 0; z-index: -3; background-size: cover; background-position: center;
+  transition: filter 0.6s ease, opacity 0.6s ease, background 0.8s ease; pointer-events: none;
+}
+.time-tint-layer { position: fixed; inset: 0; z-index: -2; pointer-events: none; transition: background 1.2s ease, opacity 1.2s ease; }
+body.time-dawn .time-tint-layer { background: linear-gradient(180deg, rgba(255, 140, 170, 0.18), rgba(255, 190, 120, 0.1)); }
+body.time-day .time-tint-layer { background: linear-gradient(180deg, rgba(0, 195, 255, 0.12), rgba(255, 255, 255, 0.04)); }
+body.time-sunset .time-tint-layer { background: linear-gradient(180deg, rgba(255, 90, 54, 0.22), rgba(131, 56, 236, 0.18)); }
+body.time-night .time-tint-layer { background: linear-gradient(180deg, rgba(4, 8, 28, 0.45), rgba(16, 10, 42, 0.35)); }
+.particles-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }

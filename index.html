@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEOMETRY DASH: DIGITAL UNIVERSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/atmosphere.css">
+  <link rel="stylesheet" href="css/particles.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/terminal.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/audio.css"><link rel="stylesheet" href="css/audioVisualizer.css">
+</head>
+<body class="theme-core">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="mouse-light-layer mode-soft" id="mouseLightLayer" aria-hidden="true"><div class="mouse-light-orb" id="mouseLightPrimary"></div><div class="mouse-light-orb secondary-orb" id="mouseLightSecondary"></div></div>
+  <div class="geo-world-layer" id="geoWorldLayer" aria-hidden="true"></div>
+  <div class="world-transition-overlay" id="worldTransitionOverlay" aria-hidden="true"><div class="transition-vortex"></div><div class="transition-label" id="transitionLabel">ENTERING // GEOMETRY CORE</div></div>
+
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-left">
+      <a href="#digital-portal" class="brand-logo"><span class="logo-cube"></span><span class="logo-text">GD <span class="accent">//</span> UNIVERSE</span></a>
+      <a href="pages/access.html" class="hud-status-pill" id="hudAccessBadge" style="text-decoration:none;"><span class="status-dot"></span><span id="hudAccessText">ACCESS 0 · VISITOR</span></a>
+    </div>
+    <nav class="hud-nav" id="hudNav" aria-label="Основная навигация">
+      <a href="#universe-hub" class="nav-link active">Главная</a>
+      <a href="pages/map.html" class="nav-link">Карта мира</a>
+      <a href="pages/demonlist.html" class="nav-link nav-demon">Demon Archive</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">База знаний <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <a href="pages/history.html" class="dropdown-item">История игры</a>
+          <a href="pages/mechanics.html" class="dropdown-item">Игровые механики</a>
+          <a href="pages/editor.html" class="dropdown-item">Редактор уровней</a>
+          <a href="pages/gallery.html" class="dropdown-item">Галерея</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">Системы <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <a href="pages/puzzles.html" class="dropdown-item">Головоломки</a>
+          <a href="pages/achievements.html" class="dropdown-item">Достижения</a>
+          <a href="pages/inventory.html" class="dropdown-item">Инвентарь</a>
+          <a href="pages/archives.html" class="dropdown-item">Секретные архивы</a>
+          <a href="pages/access.html" class="dropdown-item">Уровни доступа</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hud-right">
+      <button type="button" class="btn-hud btn-discovery" id="btnRandomDiscovery">✦ Random Discovery</button>
+      <button type="button" class="btn-icon" id="btnImmersion" title="Режим погружения">⛶</button>
+      <a href="pages/settings.html" class="btn-icon" style="text-decoration:none;" title="Настройки атмосферы">⚙</a>
+      <button type="button" class="btn-burger" id="btnBurger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <button type="button" class="btn-exit-immersion hidden" id="btnExitImmersion">Выйти из режима погружения (ESC)</button>
+
+  <section class="digital-portal" id="digital-portal">
+    <div class="portal-scene" aria-hidden="true">
+      <div class="portal-ring ring-outer"></div><div class="portal-ring ring-inner"></div>
+      <div class="hero-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-left"></div><div class="cube-face face-right"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div>
+      <div class="portal-platform platform-1"></div><div class="portal-platform platform-2"></div>
+    </div>
+    <div class="portal-content">
+      <div class="portal-badge">DIGITAL PORTAL // SECTOR 01</div>
+      <h1 class="portal-title">GEOMETRY DASH<span class="portal-subtitle">DIGITAL UNIVERSE</span></h1>
+      <p class="portal-desc">Интерактивная неоновая вселенная, вдохновлённая Geometry Dash. Исследуй цифровые измерения, изучай историю и механики игры, открывай секреты и разгадай тайну Потерянного Измерения.</p>
+      <div class="portal-actions">
+        <button type="button" class="btn-primary btn-enter" id="btnEnterUniverse">ENTER THE UNIVERSE</button>
+        <a href="pages/map.html" class="btn-secondary" style="text-decoration:none;">Открыть карту мира</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="universe-hub" id="universe-hub">
+    <section class="section-block physics-lab-bar">
+      <div class="physics-lab-top">
+        <div><h2>Dynamic World Physics</h2><p class="muted-text" id="currentPhysicsLabel">GEOMETRY CORE · Stable Physics</p></div>
+        <div class="physics-pills">
+          <button type="button" class="physics-pill active" data-physics-zone="geometry-core">Core</button>
+          <button type="button" class="physics-pill" data-physics-zone="neon-city">Neon City</button>
+          <button type="button" class="physics-pill" data-physics-zone="stereo-world">Stereo</button>
+          <button type="button" class="physics-pill" data-physics-zone="gravity-labs">Gravity</button>
+          <button type="button" class="physics-pill" data-physics-zone="portal-dimension">Portal</button>
+          <button type="button" class="physics-pill" data-physics-zone="demon-territory">Demon</button>
+          <button type="button" class="physics-pill" data-physics-zone="chaos-zone">Chaos</button>
+          <button type="button" class="physics-pill" data-physics-zone="unknown-dimension">Unknown</button>
+        </div>
+      </div>
+      <div class="lighting-controls">
+        <span class="lighting-label">MOUSE LIGHT:</span>
+        <button type="button" class="physics-pill active" data-light-mode="soft">Soft</button>
+        <button type="button" class="physics-pill" data-light-mode="neon">Neon</button>
+        <button type="button" class="physics-pill" data-light-mode="aurora">Aurora</button>
+        <button type="button" class="physics-pill" data-light-mode="double">Double</button>
+        <button type="button" class="physics-pill" data-light-mode="rgb">RGB</button>
+        <button type="button" class="physics-pill" data-light-mode="geometric">Geometric</button>
+        <button type="button" class="physics-pill" id="btnToggleLight">Выкл свет</button>
+      </div>
+    </section>
+    <div class="neon-divider" aria-hidden="true"></div>
+    <section class="section-block progress-banner">
+      <div class="progress-info"><h2>Статус исследователя</h2><p id="progressSummary">Изучено зон: 1 из 10 · Открыто достижений: 1 · Найдено секретов: 0</p></div>
+      <div class="progress-bar-wrap"><div class="progress-bar-track"><div class="progress-bar-fill" id="progressBarFill" style="width: 10%;"></div></div><span class="progress-percent" id="progressPercent">10%</span></div>
+    </section>
+    <section class="section-block">
+      <div class="section-head"><h2>Цифровые пространства</h2><span class="section-tag">EXPLORE</span></div>
+      <div class="cards-grid">
+        <article class="glass-card card-cyan"><div class="card-tag">ИНТЕРАКТИВНАЯ КАРТА</div><h3>Карта цифровой вселенной</h3><p>10 вымышленных фанатских измерений с собственной физикой анимаций, порталами и точками интереса.</p><a href="pages/map.html" class="card-link" style="text-decoration:none;">Перейти к карте →</a></article>
+        <article class="glass-card card-crimson"><div class="card-tag">LIVE РЕЙТИНГ</div><h3>The Demon Archive — Top 150</h3><p>Актуальный рейтинг сложнейших Demon-уровней на базе данных Pointercrate с поиском и сравнением.</p><a href="pages/demonlist.html" class="card-link" style="text-decoration:none;">Открыть Top 150 →</a></article>
+        <article class="glass-card card-gold"><div class="card-tag">БАЗА ЗНАНИЙ</div><h3>Механики и история GD</h3><p>От создания игры до эволюции режимов: куб, корабль, шар, волна и категории сложности.</p><a href="pages/mechanics.html" class="card-link" style="text-decoration:none;">Изучить механики →</a></article>
+        <article class="glass-card card-mint"><div class="card-tag">АТМОСФЕРА И СВОЙСТВА</div><h3>Atmosphere Engine</h3><p>Настраивай динамическое освещение, время суток, погодные эффекты, пресеты и собственный фон.</p><a href="pages/settings.html" class="card-link" style="text-decoration:none;">Открыть настройки →</a></article>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="section-head"><h2>Избранные официальные уровни</h2><span class="section-tag">OFFICIAL DATA</span></div>
+      <div class="levels-grid" id="featuredLevelsGrid"></div>
+    </section>
+    <section class="section-block dual-grid">
+      <div class="glass-panel"><div class="section-head"><h2>Последние открытия</h2><span class="section-tag">LOG</span></div><ul class="discovery-log" id="discoveryLog"></ul></div>
+      <div class="glass-panel secret-panel"><div class="section-head"><h2>Секретные протоколы</h2><span class="section-tag tag-secret">CLASSIFIED</span></div><p class="muted-text">По всей вселенной спрятаны фрагменты вымышленного сюжета <strong>THE LOST DIMENSION</strong>, головоломки и скрытая ROOT-консоль (<code>Ctrl + ~</code>).</p><div class="secret-actions"><a href="pages/puzzles.html" class="btn-secondary" style="text-decoration:none;">Центр головоломок</a><a href="pages/archives.html" class="btn-secondary" style="text-decoration:none;">Секретные архивы</a></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p><strong>GEOMETRY DASH: DIGITAL UNIVERSE</strong> — некоммерческий фанатский проект. Официальные сведения об игре отделены от вымышленных локаций и фанатского сюжета.</p></footer>
+  <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/data.js"></script><script src="js/storage.js"></script><script src="js/navigation.js"></script>
+  <script src="js/lighting.js"></script><script src="js/worldPhysics.js"></script><script src="js/settings.js"></script>
+  <script src="js/particles.js"></script><script src="js/timeTravel.js"></script><script src="js/atmosphere.js"></script>
+  <script src="js/animations.js"></script><script src="js/console.js"></script><script src="js/audioLibrary.js"></script><script src="js/audioSettings.js"></script><script src="js/customAudio.js"></script><script src="js/soundEffects.js"></script><script src="js/musicPlayer.js"></script><script src="js/audioVisualizer.js"></script><script src="js/audioReactions.js"></script><script src="js/audioEngine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

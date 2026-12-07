@@ -1,0 +1,49 @@
+/* =========================================
+   AUDIO VISUALIZER
+   ========================================= */
+
+.audio-visualizer-wrap {
+  position: fixed;
+  bottom: 78px;
+  left: 58px;
+  width: 280px;
+  height: 74px;
+  pointer-events: none;
+  z-index: 155;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(7, 9, 19, 0.45);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  transition: opacity 0.3s ease;
+}
+
+.audio-visualizer-wrap.pos-top {
+  bottom: auto;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+}
+
+.audio-visualizer-wrap.pos-hero {
+  bottom: auto;
+  top: 86px;
+  right: 24px;
+  left: auto;
+}
+
+.audio-visualizer-wrap.is-hidden {
+  display: none;
+}
+
+.audio-visualizer-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .audio-visualizer-wrap {
+    display: none;
+  }
+}
