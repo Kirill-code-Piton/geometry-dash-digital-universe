@@ -18,7 +18,7 @@ window.GDUniverse.Atmosphere = (function () {
     const s = Settings.get();
     TimeTravel.apply(s.timeMode);
     if (Particles) Particles.configure(s.weather, s.particleCount);
-    if (Lighting) { Lighting.setEnabled(s.lightEnabled); Lighting.setMode(s.lightMode); }
+    if (Lighting) { Lighting.setEnabled(s.lightEnabled && !s.hideCursorLight); Lighting.setMode(s.lightMode); }
     const bgLayer = document.getElementById('atmosphereBgLayer');
     if (bgLayer) {
       bgLayer.style.filter = `brightness(${s.bgBrightness}%) blur(${s.bgBlur}px)`;

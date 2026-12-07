@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/settings.css">
   <link rel="stylesheet" href="css/terminal.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/commandPalette.css">
   <link rel="stylesheet" href="css/audio.css"><link rel="stylesheet" href="css/audioVisualizer.css">
 </head>
 <body class="theme-core">
@@ -32,6 +33,7 @@
       <a href="#universe-hub" class="nav-link active">Главная</a>
       <a href="pages/map.html" class="nav-link">Карта мира</a>
       <a href="pages/demonlist.html" class="nav-link nav-demon">Demon Archive</a>
+      <a href="pages/universe-systems.html" class="nav-link">Системы вселенной</a>
       <div class="nav-dropdown">
         <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">База знаний <span class="chevron">▾</span></button>
         <div class="dropdown-menu">
@@ -46,6 +48,9 @@
         <div class="dropdown-menu">
           <a href="pages/puzzles.html" class="dropdown-item">Головоломки</a>
           <a href="pages/achievements.html" class="dropdown-item">Достижения</a>
+          <a href="pages/universe-systems.html#profile" class="dropdown-item">Профиль и прогресс</a>
+          <a href="pages/universe-systems.html#quests" class="dropdown-item">Центр заданий</a>
+          <a href="pages/universe-systems.html#collection" class="dropdown-item">Коллекция иконок</a>
           <a href="pages/inventory.html" class="dropdown-item">Инвентарь</a>
           <a href="pages/archives.html" class="dropdown-item">Секретные архивы</a>
           <a href="pages/access.html" class="dropdown-item">Уровни доступа</a>
@@ -54,6 +59,7 @@
     </nav>
     <div class="hud-right">
       <button type="button" class="btn-hud btn-discovery" id="btnRandomDiscovery">✦ Random Discovery</button>
+      <button type="button" class="btn-icon command-open" id="btnOpenCommand" title="Быстрый поиск (Ctrl + K)" aria-label="Открыть быстрый поиск">⌕</button>
       <button type="button" class="btn-icon" id="btnImmersion" title="Режим погружения">⛶</button>
       <a href="pages/settings.html" class="btn-icon" style="text-decoration:none;" title="Настройки атмосферы">⚙</a>
       <button type="button" class="btn-burger" id="btnBurger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -110,6 +116,21 @@
       <div class="progress-info"><h2>Статус исследователя</h2><p id="progressSummary">Изучено зон: 1 из 10 · Открыто достижений: 1 · Найдено секретов: 0</p></div>
       <div class="progress-bar-wrap"><div class="progress-bar-track"><div class="progress-bar-fill" id="progressBarFill" style="width: 10%;"></div></div><span class="progress-percent" id="progressPercent">10%</span></div>
     </section>
+    <section class="section-block daily-signal-section" aria-labelledby="dailySignalTitle">
+      <div class="daily-signal-card">
+        <div class="daily-signal-copy">
+          <span class="section-tag">DAILY TRANSMISSION // 24H</span>
+          <h2 id="dailySignalTitle">Ежедневный сигнал</h2>
+          <p>Каждый день система передаёт новый сигнал. Активируй его, чтобы получить опыт исследователя и поддерживать серию посещений.</p>
+          <div class="daily-signal-meta"><span id="dailySignalDate">СИГНАЛ ДНЯ</span><span id="dailySignalStreak">Серия: 0 дней</span><span id="dailySignalXP">XP: 0</span></div>
+        </div>
+        <div class="daily-signal-action">
+          <div class="signal-orb" aria-hidden="true"><span>✦</span></div>
+          <button type="button" class="btn-primary" id="btnClaimDailySignal">АКТИВИРОВАТЬ СИГНАЛ</button>
+          <span class="daily-signal-status" id="dailySignalStatus" aria-live="polite">Награда: +25 XP</span>
+        </div>
+      </div>
+    </section>
     <section class="section-block">
       <div class="section-head"><h2>Цифровые пространства</h2><span class="section-tag">EXPLORE</span></div>
       <div class="cards-grid">
@@ -117,6 +138,7 @@
         <article class="glass-card card-crimson"><div class="card-tag">LIVE РЕЙТИНГ</div><h3>The Demon Archive — Top 150</h3><p>Актуальный рейтинг сложнейших Demon-уровней на базе данных Pointercrate с поиском и сравнением.</p><a href="pages/demonlist.html" class="card-link" style="text-decoration:none;">Открыть Top 150 →</a></article>
         <article class="glass-card card-gold"><div class="card-tag">БАЗА ЗНАНИЙ</div><h3>Механики и история GD</h3><p>От создания игры до эволюции режимов: куб, корабль, шар, волна и категории сложности.</p><a href="pages/mechanics.html" class="card-link" style="text-decoration:none;">Изучить механики →</a></article>
         <article class="glass-card card-mint"><div class="card-tag">АТМОСФЕРА И СВОЙСТВА</div><h3>Atmosphere Engine</h3><p>Настраивай динамическое освещение, время суток, погодные эффекты, пресеты и собственный фон.</p><a href="pages/settings.html" class="card-link" style="text-decoration:none;">Открыть настройки →</a></article>
+        <article class="glass-card card-cyan"><div class="card-tag">GLOBAL PROGRESSION</div><h3>Universe Systems</h3><p>Профиль исследователя, задания, коллекция иконок, трофеи, мини-редактор, живая вселенная и персонализация.</p><a href="pages/universe-systems.html" class="card-link" style="text-decoration:none;">Открыть все системы →</a></article>
       </div>
     </section>
     <section class="section-block">
@@ -132,11 +154,20 @@
   <footer class="site-footer"><p><strong>GEOMETRY DASH: DIGITAL UNIVERSE</strong> — некоммерческий фанатский проект. Официальные сведения об игре отделены от вымышленных локаций и фанатского сюжета.</p></footer>
   <div class="modal-overlay hidden" id="gdModal" role="dialog" aria-modal="true"><div class="modal-box"><button type="button" class="modal-close" id="modalClose">✕</button><div class="modal-tag" id="modalTag">INFO</div><h3 class="modal-title" id="modalTitle"></h3><div class="modal-body" id="modalBody"></div></div></div>
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <section class="command-palette hidden" id="commandPalette" role="dialog" aria-modal="true" aria-labelledby="commandPaletteTitle">
+    <div class="command-palette-backdrop" data-command-close></div>
+    <div class="command-palette-panel">
+      <div class="command-palette-heading"><div><span class="section-tag">UNIVERSE NAVIGATION</span><h2 id="commandPaletteTitle">Быстрый переход</h2></div><button type="button" class="command-close" id="btnCloseCommand" aria-label="Закрыть поиск">✕</button></div>
+      <label class="command-search-wrap"><span aria-hidden="true">⌕</span><input id="commandSearch" type="search" placeholder="Найти раздел, систему или страницу..." autocomplete="off"><kbd>ESC</kbd></label>
+      <div class="command-results" id="commandResults" role="listbox" aria-label="Результаты поиска"></div>
+      <div class="command-palette-footer"><span>↑ ↓ выбрать</span><span>ENTER открыть</span><span>CTRL + K вызвать</span></div>
+    </div>
+  </section>
 
   <script src="js/data.js"></script><script src="js/storage.js"></script><script src="js/navigation.js"></script>
   <script src="js/lighting.js"></script><script src="js/worldPhysics.js"></script><script src="js/settings.js"></script>
   <script src="js/particles.js"></script><script src="js/timeTravel.js"></script><script src="js/atmosphere.js"></script>
   <script src="js/animations.js"></script><script src="js/console.js"></script><script src="js/audioLibrary.js"></script><script src="js/audioSettings.js"></script><script src="js/customAudio.js"></script><script src="js/soundEffects.js"></script><script src="js/musicPlayer.js"></script><script src="js/audioVisualizer.js"></script><script src="js/audioReactions.js"></script><script src="js/audioEngine.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js"></script><script src="js/commandPalette.js"></script>
 </body>
 </html>

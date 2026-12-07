@@ -52,6 +52,7 @@ window.GDUniverse.AudioEngine = (function () {
 
     const html = `
       <div class="audio-panel mode-${s.panelMode}" id="audioControlPanel" aria-label="Аудио панель">
+        <div class="audio-drag-handle" id="audioDragHandle" title="Перетащите, чтобы переместить плеер"></div>
         <div class="audio-cover">🎵</div>
         <div class="audio-meta">
           <div class="audio-track-title" id="audioPanelTitle">Digital Pulse</div>
@@ -73,6 +74,7 @@ window.GDUniverse.AudioEngine = (function () {
         <div class="audio-controls">
           <button type="button" class="audio-btn" id="audioBtnLibrary" title="Музыкальная библиотека">♫</button>
           <a href="${prefix}pages/settings.html#audio-settings" class="audio-btn" style="text-decoration:none;" title="Настройки звука">🎚</a>
+          <button type="button" class="audio-btn" id="audioBtnHide" title="Скрыть плеер">—</button>
         </div>
       </div>
     `;
@@ -90,6 +92,74 @@ window.GDUniverse.AudioEngine = (function () {
       AudioSettings.update({ masterEnabled: !cur.masterEnabled });
     });
     document.getElementById('audioBtnLibrary').addEventListener('click', openLibraryModal);
+    setupPanelPosition();
+    document.getElementById('audioBtnHide').addEventListener('click', hidePanel);
+  }
+
+  const PANEL_POSITION_KEY = 'gd_audio_panel_position_v1';
+  let panelPositionReady = false;
+
+  function setupPanelPosition() {
+    const panel = document.getElementById('audioControlPanel');
+    const handle = document.getElementById('audioDragHandle');
+    if (!panel || !handle || panelPositionReady) return;
+    panelPositionReady = true;
+    try {
+      const saved = JSON.parse(localStorage.getItem(PANEL_POSITION_KEY) || 'null');
+      if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
+        panel.style.left = `${Math.max(0, Math.min(innerWidth - panel.offsetWidth, saved.left))}px`;
+        panel.style.top = `${Math.max(0, Math.min(innerHeight - panel.offsetHeight, saved.top))}px`;
+        panel.style.right = 'auto'; panel.style.bottom = 'auto';
+      }
+    } catch {}
+
+    let drag = null;
+    handle.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      const rect = panel.getBoundingClientRect();
+      drag = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      handle.setPointerCapture(event.pointerId);
+      panel.classList.add('is-dragging');
+      if (!panel.style.left || !panel.style.top) {
+        panel.style.left = `${rect.left}px`; panel.style.top = `${rect.top}px`;
+        panel.style.right = 'auto'; panel.style.bottom = 'auto';
+      }
+    });
+    handle.addEventListener('pointermove', (event) => {
+      if (!drag) return;
+      const left = Math.max(0, Math.min(innerWidth - panel.offsetWidth, event.clientX - drag.x));
+      const top = Math.max(0, Math.min(innerHeight - panel.offsetHeight, event.clientY - drag.y));
+      panel.style.left = `${left}px`; panel.style.top = `${top}px`;
+    });
+    const stopDrag = () => {
+      if (!drag) return;
+      drag = null; panel.classList.remove('is-dragging');
+      const rect = panel.getBoundingClientRect();
+      try { localStorage.setItem(PANEL_POSITION_KEY, JSON.stringify({ left: rect.left, top: rect.top })); } catch {}
+    };
+    handle.addEventListener('pointerup', stopDrag);
+    handle.addEventListener('pointercancel', stopDrag);
+    window.addEventListener('resize', () => {
+      if (panel.style.left && panel.style.top) {
+        const rect = panel.getBoundingClientRect();
+        panel.style.left = `${Math.max(0, Math.min(innerWidth - panel.offsetWidth, rect.left))}px`;
+        panel.style.top = `${Math.max(0, Math.min(innerHeight - panel.offsetHeight, rect.top))}px`;
+      }
+    });
+  }
+
+  function hidePanel() {
+    const panel = document.getElementById('audioControlPanel');
+    if (!panel || document.getElementById('audioPanelRestore')) return;
+    panel.classList.add('audio-panel-hidden');
+    const restore = document.createElement('button');
+    restore.type = 'button'; restore.id = 'audioPanelRestore';
+    restore.className = 'audio-panel-restore'; restore.textContent = '♫ Плеер';
+    restore.title = 'Показать музыкальный плеер';
+    restore.addEventListener('click', () => {
+      panel.classList.remove('audio-panel-hidden'); restore.remove();
+    });
+    document.body.appendChild(restore);
   }
 
   function updatePanelDom() {

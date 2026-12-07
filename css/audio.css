@@ -20,6 +20,19 @@
   transition: all 0.3s ease;
 }
 
+.audio-drag-handle {
+  position: absolute; top: 0; left: 12px; right: 12px; height: 7px;
+  cursor: grab; touch-action: none; z-index: 2;
+}
+.audio-panel.is-dragging { cursor: grabbing; transition: none; user-select: none; }
+.audio-panel-hidden { display: none !important; }
+.audio-panel-restore {
+  position: fixed; left: 16px; bottom: 16px; z-index: 161; padding: 10px 15px;
+  border: 1px solid var(--zone-primary, #00f0ff); border-radius: 10px;
+  color: var(--text-main); background: rgba(10,14,30,.96); cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,.45); font: inherit;
+}
+.audio-panel-restore:hover { color: var(--zone-primary, #00f0ff); }
 .audio-panel.mode-minimal {
   padding: 7px 10px;
   gap: 8px;

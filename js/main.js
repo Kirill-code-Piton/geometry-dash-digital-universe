@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (RootConsole) RootConsole.init();
   if (window.GDUniverse.AudioEngine) window.GDUniverse.AudioEngine.init();
 
-  renderProgress(); renderFeaturedLevels(); renderDiscoveryLog();
+  renderProgress(); renderFeaturedLevels(); renderDiscoveryLog(); renderDailySignal();
   Animations.init();
 
   document.querySelectorAll('[data-physics-zone]').forEach((btn) => {
@@ -45,6 +45,41 @@ document.addEventListener('DOMContentLoaded', () => {
         Navigation.showToast('Добро пожаловать в GEOMETRY CORE!');
       }
     });
+  }
+
+  const dailyButton = document.getElementById('btnClaimDailySignal');
+  if (dailyButton) dailyButton.addEventListener('click', () => {
+    const todayKey = getLocalDateKey();
+    if (!Storage.claimDailySignal(todayKey)) {
+      Navigation.showToast('Ежедневный сигнал уже активирован. Возвращайся завтра!');
+      return;
+    }
+    renderDailySignal();
+    renderProgress();
+    WorldPhysics.triggerEventPulse();
+    if (window.GDUniverse.AudioReactions) window.GDUniverse.AudioReactions.triggerEvent('achievementUnlocked');
+    Navigation.showToast('Сигнал принят: +25 XP исследователя!');
+  });
+
+  function getLocalDateKey() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function renderDailySignal() {
+    const state = Storage.getState();
+    const todayKey = getLocalDateKey();
+    const claimed = state.dailySignalClaimedOn === todayKey;
+    const dateNode = document.getElementById('dailySignalDate');
+    const streakNode = document.getElementById('dailySignalStreak');
+    const xpNode = document.getElementById('dailySignalXP');
+    const statusNode = document.getElementById('dailySignalStatus');
+    const button = document.getElementById('btnClaimDailySignal');
+    if (dateNode) dateNode.textContent = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }).toUpperCase();
+    if (streakNode) streakNode.textContent = `Серия: ${state.dailySignalStreak || 0} дн.`;
+    if (xpNode) xpNode.textContent = `XP: ${state.researcherXP || 0}`;
+    if (statusNode) statusNode.textContent = claimed ? 'Сигнал принят. Следующий — завтра.' : 'Награда: +25 XP';
+    if (button) { button.disabled = claimed; button.textContent = claimed ? 'СИГНАЛ ПРИНЯТ ✓' : 'АКТИВИРОВАТЬ СИГНАЛ'; }
   }
 
   const btnRandom = document.getElementById('btnRandomDiscovery');

@@ -6,6 +6,8 @@ window.GDUniverse.Settings = (function () {
   const DEFAULTS = {
     lightMode: 'soft', lightEnabled: true, weather: 'stars', particleCount: 55,
     timeMode: 'auto', animSpeed: 1, bgBrightness: 100, bgBlur: 0,
+    uiScale: 100, lightStrength: 100, reducedMotion: false, highContrast: false,
+    hideCursorLight: false, compactCards: false, bgOverlay: 0, glowIntensity: 100,
     locks: { weather: false, lightMode: false, timeMode: false }, customBgActive: false
   };
   let current = load();
@@ -19,8 +21,20 @@ window.GDUniverse.Settings = (function () {
     } catch { return structuredClone(DEFAULTS); }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(current)); } catch {} }
-  function update(patch) { Object.assign(current, patch); save(); if (window.GDUniverse.Atmosphere) window.GDUniverse.Atmosphere.applyAll(); }
-  function resetAll() { current = structuredClone(DEFAULTS); save(); clearCustomBg(); if (window.GDUniverse.Atmosphere) window.GDUniverse.Atmosphere.applyAll(); }
+  function applyInterfacePreferences() {
+    const root = document.documentElement;
+    root.style.setProperty('--gd-ui-scale', String(current.uiScale / 100));
+    root.style.setProperty('--gd-light-strength', String(current.lightStrength / 100));
+    root.style.setProperty('--gd-animation-speed', String(current.animSpeed || 1));
+    root.style.setProperty('--gd-glow-intensity', String(current.glowIntensity / 100));
+    root.style.setProperty('--gd-bg-overlay', String(current.bgOverlay / 100));
+    document.body.classList.toggle('gd-reduced-motion', Boolean(current.reducedMotion));
+    document.body.classList.toggle('gd-high-contrast', Boolean(current.highContrast));
+    document.body.classList.toggle('gd-compact-cards', Boolean(current.compactCards));
+    if (window.GDUniverse.Lighting) window.GDUniverse.Lighting.setEnabled(Boolean(current.lightEnabled) && !current.hideCursorLight);
+  }
+  function update(patch) { Object.assign(current, patch); save(); applyInterfacePreferences(); if (window.GDUniverse.Atmosphere) window.GDUniverse.Atmosphere.applyAll(); }
+  function resetAll() { current = structuredClone(DEFAULTS); save(); applyInterfacePreferences(); clearCustomBg(); if (window.GDUniverse.Atmosphere) window.GDUniverse.Atmosphere.applyAll(); }
   function exportJson() { return JSON.stringify(current, null, 2); }
   function importJson(jsonText) {
     const parsed = JSON.parse(jsonText);
@@ -31,6 +45,11 @@ window.GDUniverse.Settings = (function () {
     if (typeof parsed.timeMode === 'string') safePatch.timeMode = parsed.timeMode;
     if (typeof parsed.lightEnabled === 'boolean') safePatch.lightEnabled = parsed.lightEnabled;
     if (typeof parsed.particleCount === 'number') safePatch.particleCount = Math.min(120, Math.max(10, parsed.particleCount));
+    ['reducedMotion','highContrast','hideCursorLight','compactCards'].forEach(k => { if (typeof parsed[k] === 'boolean') safePatch[k] = parsed[k]; });
+    ['uiScale','lightStrength','bgOverlay','glowIntensity'].forEach(k => { if (typeof parsed[k] === 'number') safePatch[k] = Math.max(0, Math.min(150, parsed[k])); });
+    if (typeof parsed.animSpeed === 'number') safePatch.animSpeed = Math.max(.5, Math.min(1.5, parsed.animSpeed));
+    if (typeof parsed.bgBrightness === 'number') safePatch.bgBrightness = Math.max(30, Math.min(140, parsed.bgBrightness));
+    if (typeof parsed.bgBlur === 'number') safePatch.bgBlur = Math.max(0, Math.min(16, parsed.bgBlur));
     update(safePatch);
   }
   function openDb() {
@@ -70,5 +89,6 @@ window.GDUniverse.Settings = (function () {
       update({ customBgActive: false });
     } catch {}
   }
-  return { get: () => current, update, resetAll, exportJson, importJson, saveCustomBg, loadCustomBg, clearCustomBg };
+  applyInterfacePreferences();
+  return { get: () => current, update, resetAll, exportJson, importJson, saveCustomBg, loadCustomBg, clearCustomBg, applyInterfacePreferences };
 })();

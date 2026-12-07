@@ -94,6 +94,12 @@ window.GDUniverse.AudioSettings = (function () {
     localStorage.setItem(PRESETS_KEY, JSON.stringify(all));
   }
 
+  function resetAll() {
+    state = structuredClone(DEFAULTS);
+    save();
+    if (window.GDUniverse.AudioEngine) window.GDUniverse.AudioEngine.onSettingsChanged();
+  }
+
   function exportJson() { return JSON.stringify(state, null, 2); }
   function importJson(text) {
     const parsed = JSON.parse(text);
@@ -102,15 +108,22 @@ window.GDUniverse.AudioSettings = (function () {
     ['masterEnabled', 'musicEnabled', 'sfxEnabled', 'visualizerEnabled', 'autoZoneAudio', 'hoverSfx', 'clickSfx'].forEach((k) => {
       if (typeof parsed[k] === 'boolean') safe[k] = parsed[k];
     });
-    ['masterVolume', 'musicVolume', 'sfxVolume'].forEach((k) => {
-      if (typeof parsed[k] === 'number') safe[k] = Math.min(1, Math.max(0, parsed[k]));
+    ['masterVolume', 'musicVolume', 'sfxVolume', 'maxVolumeCap', 'visualizerSpeed', 'visualizerIntensity'].forEach((k) => {
+      if (typeof parsed[k] === 'number') safe[k] = Math.min(2, Math.max(0, parsed[k]));
     });
+    ['fadeDurationMs', 'maxConcurrentSfx'].forEach(k => {
+      if (typeof parsed[k] === 'number') safe[k] = Math.max(0, Math.min(k === 'fadeDurationMs' ? 3000 : 8, parsed[k]));
+    });
+    ['singleTrackUniverse', 'notifySfx', 'lowLoadMode', 'pauseOnTabHidden'].forEach(k => {
+      if (typeof parsed[k] === 'boolean') safe[k] = parsed[k];
+    });
+    if (['keep','duck','mute'].includes(parsed.screenshotBehavior)) safe.screenshotBehavior = parsed.screenshotBehavior;
     if (typeof parsed.visualizerType === 'string') safe.visualizerType = parsed.visualizerType;
     update(safe);
   }
 
   return {
-    get: () => state, update, applyPreset, PRESETS,
+    get: () => state, update, applyPreset, PRESETS, resetAll,
     getCustomPresets, saveCustomPreset, deleteCustomPreset,
     exportJson, importJson
   };

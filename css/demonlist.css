@@ -58,3 +58,23 @@
 .compare-table th, .compare-table td { padding: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); text-align: left; }
 .compare-table th { color: #ff758f; font-family: var(--font-mono); }
 .error-box { background: rgba(255, 42, 75, 0.1); border: 1px solid #ff2a4b; border-radius: 14px; padding: 28px; text-align: center; }
+
+/* Сравнение: отдельная прокручиваемая область без наложения колонок */
+.modal-box:has(.compare-table-wrap) {
+  width: min(1100px, calc(100vw - 32px)); max-width: 1100px;
+  max-height: calc(100vh - 32px); overflow: auto;
+  border-color: #ff2a4b; box-shadow: 0 20px 60px rgba(255, 42, 75, .2);
+}
+.modal-box:has(.compare-table-wrap) .modal-body { min-width: 0; }
+.compare-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; }
+.compare-table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; table-layout: auto; }
+.compare-table th, .compare-table td { padding: 13px 14px; white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.compare-table th:first-child, .compare-table td:first-child { white-space: nowrap; width: 64px; }
+.compare-table th:nth-child(2), .compare-table td:nth-child(2) { min-width: 170px; }
+.compare-table th { position: sticky; top: 0; background: #171326; z-index: 1; }
+@media (max-width: 600px) {
+  .modal-overlay { padding: 10px; }
+  .modal-box:has(.compare-table-wrap) { width: calc(100vw - 20px); padding: 20px 14px; max-height: calc(100dvh - 20px); }
+  .compare-table { min-width: 680px; font-size: .82rem; }
+}

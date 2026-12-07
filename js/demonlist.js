@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnOpenCompare').addEventListener('click', () => {
     if (compareList.length < 2) return Navigation.showToast('Выберите минимум 2 уровня для сравнения.');
     const rows = compareList.map((d) => `<tr><td>#${d.position}</td><td><strong>${d.name}</strong></td><td>${d.publisher?.name || '—'}</td><td>${d.verifier?.name || '—'}</td><td>${d.level_id || '—'}</td></tr>`).join('');
-    Navigation.openModal('СРАВНЕНИЕ УРОВНЕЙ', 'Demonlist Comparison', `<table class="compare-table"><thead><tr><th>Поз.</th><th>Название</th><th>Издатель</th><th>Верификатор</th><th>GD ID</th></tr></thead><tbody>${rows}</tbody></table>`);
+    Navigation.openModal('СРАВНЕНИЕ УРОВНЕЙ', 'Demonlist Comparison', `<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Поз.</th><th>Название</th><th>Издатель</th><th>Верификатор</th><th>GD ID</th></tr></thead><tbody>${rows}</tbody></table></div>`);
   });
   document.getElementById('btnClearCompare').addEventListener('click', () => { compareList = []; compareDock.classList.add('hidden'); renderCurrentView(); });
   document.querySelectorAll('.demon-tab').forEach((tab) => {

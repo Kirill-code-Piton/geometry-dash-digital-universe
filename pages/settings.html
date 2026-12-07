@@ -30,6 +30,35 @@
       <section class="settings-card"><h3>Собственный фон</h3><input type="file" id="setCustomBgFile" accept="image/png,image/jpeg,image/webp"><div class="setting-row"><span>Яркость (%)</span><input type="range" id="setBgBrightness" min="30" max="140"></div><div class="setting-row"><span>Размытие (px)</span><input type="range" id="setBgBlur" min="0" max="16"></div><button type="button" class="btn-secondary" id="btnClearBg" style="padding:8px 12px;">Удалить свой фон</button></section>
     </div>
 
+    <section class="settings-card settings-extra-card">
+      <div class="section-head"><h2>INTERFACE & ACCESSIBILITY</h2><span class="section-tag">PERSONAL CONTROL</span></div>
+      <div class="settings-grid">
+        <section class="settings-card settings-subcard">
+          <h3>Внешний вид интерфейса</h3>
+          <div class="setting-row"><label for="setUiScale">Масштаб интерфейса</label><output id="setUiScaleValue">100%</output></div>
+          <input type="range" id="setUiScale" min="85" max="120" step="5" value="100">
+          <div class="setting-row"><label for="setLightStrength">Сила свечения курсора</label><output id="setLightStrengthValue">100%</output></div>
+          <input type="range" id="setLightStrength" min="0" max="150" step="5" value="100">
+          <div class="setting-row"><label for="setAnimationSpeed">Скорость анимаций</label><output id="setAnimationSpeedValue">100%</output></div>
+          <input type="range" id="setAnimationSpeed" min="50" max="150" step="5" value="100">
+        </section>
+        <section class="settings-card settings-subcard">
+          <h3>Комфорт и доступность</h3>
+          <div class="setting-row"><label for="setReducedMotion">Уменьшить движение</label><input type="checkbox" id="setReducedMotion"></div>
+          <div class="setting-row"><label for="setHighContrast">Повышенная контрастность</label><input type="checkbox" id="setHighContrast"></div>
+          <div class="setting-row"><label for="setHideCursorLight">Отключить свечение курсора</label><input type="checkbox" id="setHideCursorLight"></div>
+          <div class="setting-row"><label for="setCompactCards">Компактные карточки</label><input type="checkbox" id="setCompactCards"></div>
+        </section>
+        <section class="settings-card settings-subcard">
+          <h3>Фон и атмосфера</h3>
+          <div class="setting-row"><label for="setBgOverlay">Затемнение фона</label><output id="setBgOverlayValue">0%</output></div>
+          <input type="range" id="setBgOverlay" min="0" max="70" step="5" value="0">
+          <div class="setting-row"><label for="setGlowIntensity">Интенсивность неона</label><output id="setGlowIntensityValue">100%</output></div>
+          <input type="range" id="setGlowIntensity" min="50" max="150" step="5" value="100">
+        </section>
+      </div>
+    </section>
+
     <!-- AUDIO SETTINGS -->
     <section class="audio-settings-section" id="audio-settings">
       <div class="section-head"><h2>AUDIO ENGINE SETTINGS</h2><span class="section-tag">WEB AUDIO API</span></div>
@@ -77,6 +106,34 @@
         </section>
       </div>
 
+      <section class="settings-card audio-advanced-card">
+        <h3>Advanced Audio Controls</h3>
+        <div class="settings-grid">
+          <section class="settings-card settings-subcard">
+            <h3>Микшер и переходы</h3>
+            <div class="setting-row"><label for="audFadeDuration">Плавность смены трека</label><output id="audFadeDurationValue">650 мс</output></div>
+            <input type="range" id="audFadeDuration" min="0" max="3000" step="100" value="650">
+            <div class="setting-row"><label for="audMaxVolume">Ограничение громкости</label><output id="audMaxVolumeValue">90%</output></div>
+            <input type="range" id="audMaxVolume" min="20" max="100" step="5" value="90">
+            <div class="setting-row"><label for="audZoneSingleTrack">Один трек во всей вселенной</label><input type="checkbox" id="audZoneSingleTrack"></div>
+          </section>
+          <section class="settings-card settings-subcard">
+            <h3>Производительность и эффекты</h3>
+            <div class="setting-row"><label for="audLowLoad">Режим низкой нагрузки</label><input type="checkbox" id="audLowLoad"></div>
+            <div class="setting-row"><label for="audNotifySfx">Звуки уведомлений</label><input type="checkbox" id="audNotifySfx"></div>
+            <div class="setting-row"><label for="audMaxSfx">Одновременные эффекты</label><select id="audMaxSfx" class="setting-select"><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="8">8</option></select></div>
+            <div class="setting-row"><label for="audScreenshotBehavior">Звук в режиме скриншота</label><select id="audScreenshotBehavior" class="setting-select"><option value="keep">Оставить</option><option value="duck">Приглушить</option><option value="mute">Отключить</option></select></div>
+          </section>
+          <section class="settings-card settings-subcard">
+            <h3>Визуализатор</h3>
+            <div class="setting-row"><label for="audVisSpeed">Скорость визуализатора</label><output id="audVisSpeedValue">100%</output></div>
+            <input type="range" id="audVisSpeed" min="50" max="200" step="10" value="100">
+            <div class="setting-row"><label for="audVisIntensity">Интенсивность визуализатора</label><output id="audVisIntensityValue">100%</output></div>
+            <input type="range" id="audVisIntensity" min="25" max="200" step="5" value="100">
+          </section>
+        </div>
+      </section>
+
       <section class="settings-card">
         <h3>Audio Presets</h3>
         <div class="audio-preset-row">
@@ -94,7 +151,7 @@
     <section class="settings-card">
       <h3>Пресеты атмосферы и экспорт</h3>
       <div class="physics-pills"><button type="button" class="physics-pill" data-preset="winter">Winter Night</button><button type="button" class="physics-pill" data-preset="sakura">Sakura Dream</button><button type="button" class="physics-pill" data-preset="neon">Neon Overdrive</button><button type="button" class="physics-pill" data-preset="performance">Pure Performance</button></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn-secondary" id="btnExportJson" style="padding:8px 14px;">Экспорт JSON</button><button type="button" class="btn-secondary" id="btnResetAll" style="padding:8px 14px;">RESET ALL</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn-secondary" id="btnExportJson" style="padding:8px 14px;">Экспорт JSON</button><label class="btn-secondary import-settings-label" for="settingsImportFile">Импорт JSON</label><input type="file" id="settingsImportFile" accept="application/json,.json" hidden><button type="button" class="btn-secondary" id="btnResetAll" style="padding:8px 14px;">RESET ALL</button></div>
     </section>
   </main>
 
@@ -117,6 +174,21 @@
         document.getElementById('setLightEnabled').checked = s.lightEnabled;
         document.getElementById('setBgBrightness').value = s.bgBrightness;
         document.getElementById('setBgBlur').value = s.bgBlur;
+        document.getElementById('setUiScale').value = s.uiScale;
+        document.getElementById('setUiScaleValue').textContent = `${s.uiScale}%`;
+        document.getElementById('setLightStrength').value = s.lightStrength;
+        document.getElementById('setLightStrengthValue').textContent = `${s.lightStrength}%`;
+        document.getElementById('setAnimationSpeed').value = Math.round(s.animSpeed * 100);
+        document.getElementById('setAnimationSpeedValue').textContent = `${Math.round(s.animSpeed * 100)}%`;
+        document.getElementById('setReducedMotion').checked = s.reducedMotion;
+        document.getElementById('setHighContrast').checked = s.highContrast;
+        document.getElementById('setHideCursorLight').checked = s.hideCursorLight;
+        document.getElementById('setCompactCards').checked = s.compactCards;
+        document.getElementById('setBgOverlay').value = s.bgOverlay;
+        document.getElementById('setBgOverlayValue').textContent = `${s.bgOverlay}%`;
+        document.getElementById('setGlowIntensity').value = s.glowIntensity;
+        document.getElementById('setGlowIntensityValue').textContent = `${s.glowIntensity}%`;
+        Settings.applyInterfacePreferences();
         document.querySelectorAll('[data-lock]').forEach((btn) => btn.classList.toggle('locked', Boolean(s.locks[btn.dataset.lock])));
 
         const a = AudioSettings.get();
@@ -137,6 +209,19 @@
         document.getElementById('audVisPos').value = a.visualizerPosition;
         document.getElementById('audPanelMode').value = a.panelMode;
         document.getElementById('audTabPause').checked = a.pauseOnTabHidden;
+        document.getElementById('audFadeDuration').value = a.fadeDurationMs;
+        document.getElementById('audFadeDurationValue').textContent = `${a.fadeDurationMs} мс`;
+        document.getElementById('audMaxVolume').value = Math.round(a.maxVolumeCap * 100);
+        document.getElementById('audMaxVolumeValue').textContent = `${Math.round(a.maxVolumeCap * 100)}%`;
+        document.getElementById('audZoneSingleTrack').checked = a.singleTrackUniverse;
+        document.getElementById('audLowLoad').checked = a.lowLoadMode;
+        document.getElementById('audNotifySfx').checked = a.notifySfx;
+        document.getElementById('audMaxSfx').value = a.maxConcurrentSfx;
+        document.getElementById('audScreenshotBehavior').value = a.screenshotBehavior;
+        document.getElementById('audVisSpeed').value = Math.round(a.visualizerSpeed * 100);
+        document.getElementById('audVisSpeedValue').textContent = `${Math.round(a.visualizerSpeed * 100)}%`;
+        document.getElementById('audVisIntensity').value = Math.round(a.visualizerIntensity * 100);
+        document.getElementById('audVisIntensityValue').textContent = `${Math.round(a.visualizerIntensity * 100)}%`;
         renderCustomAudio();
       }
 
@@ -168,6 +253,15 @@
       document.getElementById('setLightEnabled').addEventListener('change', (e) => Settings.update({ lightEnabled: e.target.checked }));
       document.getElementById('setBgBrightness').addEventListener('input', (e) => Settings.update({ bgBrightness: Number(e.target.value) }));
       document.getElementById('setBgBlur').addEventListener('input', (e) => Settings.update({ bgBlur: Number(e.target.value) }));
+      document.getElementById('setUiScale').addEventListener('input', e => { const v=Number(e.target.value); Settings.update({uiScale:v}); document.getElementById('setUiScaleValue').textContent=`${v}%`; });
+      document.getElementById('setLightStrength').addEventListener('input', e => { const v=Number(e.target.value); Settings.update({lightStrength:v}); document.getElementById('setLightStrengthValue').textContent=`${v}%`; });
+      document.getElementById('setAnimationSpeed').addEventListener('input', e => { const v=Number(e.target.value); Settings.update({animSpeed:v/100}); document.getElementById('setAnimationSpeedValue').textContent=`${v}%`; });
+      document.getElementById('setReducedMotion').addEventListener('change', e => Settings.update({reducedMotion:e.target.checked}));
+      document.getElementById('setHighContrast').addEventListener('change', e => Settings.update({highContrast:e.target.checked}));
+      document.getElementById('setHideCursorLight').addEventListener('change', e => Settings.update({hideCursorLight:e.target.checked}));
+      document.getElementById('setCompactCards').addEventListener('change', e => Settings.update({compactCards:e.target.checked}));
+      document.getElementById('setBgOverlay').addEventListener('input', e => { const v=Number(e.target.value); Settings.update({bgOverlay:v}); document.getElementById('setBgOverlayValue').textContent=`${v}%`; });
+      document.getElementById('setGlowIntensity').addEventListener('input', e => { const v=Number(e.target.value); Settings.update({glowIntensity:v}); document.getElementById('setGlowIntensityValue').textContent=`${v}%`; });
       document.querySelectorAll('[data-lock]').forEach((btn) => btn.addEventListener('click', () => {
         const s = Settings.get(); s.locks[btn.dataset.lock] = !s.locks[btn.dataset.lock]; Settings.update({ locks: s.locks }); syncUi();
       }));
@@ -190,6 +284,15 @@
       document.getElementById('audVisPos').addEventListener('change', (e) => AudioSettings.update({ visualizerPosition: e.target.value }));
       document.getElementById('audPanelMode').addEventListener('change', (e) => AudioSettings.update({ panelMode: e.target.value }));
       document.getElementById('audTabPause').addEventListener('change', (e) => AudioSettings.update({ pauseOnTabHidden: e.target.checked }));
+      document.getElementById('audFadeDuration').addEventListener('input', e => { const v=Number(e.target.value); AudioSettings.update({fadeDurationMs:v}); document.getElementById('audFadeDurationValue').textContent=`${v} мс`; });
+      document.getElementById('audMaxVolume').addEventListener('input', e => { const v=Number(e.target.value); AudioSettings.update({maxVolumeCap:v/100}); document.getElementById('audMaxVolumeValue').textContent=`${v}%`; });
+      document.getElementById('audZoneSingleTrack').addEventListener('change', e => AudioSettings.update({singleTrackUniverse:e.target.checked}));
+      document.getElementById('audLowLoad').addEventListener('change', e => AudioSettings.update({lowLoadMode:e.target.checked}));
+      document.getElementById('audNotifySfx').addEventListener('change', e => AudioSettings.update({notifySfx:e.target.checked}));
+      document.getElementById('audMaxSfx').addEventListener('change', e => AudioSettings.update({maxConcurrentSfx:Number(e.target.value)}));
+      document.getElementById('audScreenshotBehavior').addEventListener('change', e => AudioSettings.update({screenshotBehavior:e.target.value}));
+      document.getElementById('audVisSpeed').addEventListener('input', e => { const v=Number(e.target.value); AudioSettings.update({visualizerSpeed:v/100}); document.getElementById('audVisSpeedValue').textContent=`${v}%`; });
+      document.getElementById('audVisIntensity').addEventListener('input', e => { const v=Number(e.target.value); AudioSettings.update({visualizerIntensity:v/100}); document.getElementById('audVisIntensityValue').textContent=`${v}%`; });
 
       document.querySelectorAll('[data-test-sfx]').forEach((btn) => btn.addEventListener('click', () => {
         if (!AudioSettings.get().audioUnlockedByUser) AudioEngine.unlockAudio();
@@ -226,8 +329,28 @@
       }));
       document.getElementById('btnRandomizeAtmo').addEventListener('click', () => { AtmosphereRandomizer.randomize(); syncUi(); });
       document.getElementById('btnEnterScreenshot').addEventListener('click', () => ScreenshotMode.enter());
-      document.getElementById('btnExportJson').addEventListener('click', () => { navigator.clipboard?.writeText(Settings.exportJson()); Navigation.showToast('JSON настроек скопирован в буфер обмена!'); });
-      document.getElementById('btnResetAll').addEventListener('click', () => { Settings.resetAll(); syncUi(); Navigation.showToast('Все настройки сброшены.'); });
+      document.getElementById('btnExportJson').addEventListener('click', async () => {
+        const bundle = { format: 'GD-DIGITAL-UNIVERSE-SETTINGS', version: 2, atmosphere: Settings.get(), audio: AudioSettings.get() };
+        const blob = new Blob([JSON.stringify(bundle, null, 2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob); const link = document.createElement('a');
+        link.href = url; link.download = 'gd-universe-settings.json'; link.click(); URL.revokeObjectURL(url);
+        Navigation.showToast('Файл настроек подготовлен!');
+      });
+      document.getElementById('settingsImportFile').addEventListener('change', async e => {
+        const file=e.target.files[0]; if(!file) return;
+        try {
+          const data=JSON.parse(await file.text());
+          if(data.format !== 'GD-DIGITAL-UNIVERSE-SETTINGS' || !data.atmosphere || !data.audio) throw new Error('Это не файл настроек GD Universe.');
+          Settings.importJson(JSON.stringify(data.atmosphere));
+          AudioSettings.importJson(JSON.stringify(data.audio));
+          syncUi(); Navigation.showToast('Настройки успешно импортированы!');
+        } catch(err) { Navigation.showToast(err.message || 'Не удалось импортировать настройки.'); }
+        e.target.value='';
+      });
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        if (!window.confirm('Сбросить настройки атмосферы и звука к значениям по умолчанию?')) return;
+        Settings.resetAll(); AudioSettings.resetAll(); syncUi(); Navigation.showToast('Все настройки сброшены.');
+      });
       syncUi();
     });
   </script>

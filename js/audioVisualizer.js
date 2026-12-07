@@ -1,6 +1,6 @@
 window.GDUniverse = window.GDUniverse || {};
 window.GDUniverse.AudioVisualizer = (function () {
-  let wrap, canvas, ctx, rafId = null;
+  let wrap, canvas, ctx, rafId = null, frameCounter = 0;
 
   function init() {
     if (!document.getElementById('audioVisualizerWrap')) {
@@ -36,7 +36,9 @@ window.GDUniverse.AudioVisualizer = (function () {
     const draw = () => {
       const { AudioEngine, AudioSettings } = window.GDUniverse;
       const s = AudioSettings.get();
-      if (ctx && s.visualizerEnabled && s.masterEnabled && !s.lowLoadMode) {
+      const drawEvery = Math.max(1, Math.round(1 / Math.max(.25, Math.min(2, s.visualizerSpeed || 1))));
+      frameCounter++;
+      if (frameCounter % drawEvery === 0 && ctx && s.visualizerEnabled && s.masterEnabled && !s.lowLoadMode) {
         const analyser = AudioEngine.getAnalyser();
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         if (analyser) {

@@ -14,7 +14,10 @@ window.GDUniverse.Storage = (function () {
     logs: [
       'Система инициализирована: добро пожаловать в GEOMETRY CORE.',
       'Получено стартовое достижение: Первое посещение вселенной.'
-    ]
+    ],
+    dailySignalClaimedOn: '',
+    dailySignalStreak: 0,
+    researcherXP: 0
   };
 
   function load() {
@@ -98,6 +101,19 @@ window.GDUniverse.Storage = (function () {
     return true;
   }
 
+  function claimDailySignal(todayKey) {
+    if (state.dailySignalClaimedOn === todayKey) return false;
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+    state.dailySignalStreak = state.dailySignalClaimedOn === yesterdayKey ? (state.dailySignalStreak || 0) + 1 : 1;
+    state.dailySignalClaimedOn = todayKey;
+    state.researcherXP = (state.researcherXP || 0) + 25;
+    addLog(`Ежедневный сигнал активирован: +25 XP. Серия: ${state.dailySignalStreak} дн.`);
+    save();
+    return true;
+  }
+
   function getProgressPercent() {
     const zoneScore = Math.min(state.visitedZones.length, 10) * 4;
     const achScore = Math.min(Object.keys(state.unlockedAchievements).length, 8) * 4;
@@ -106,5 +122,5 @@ window.GDUniverse.Storage = (function () {
     return Math.min(100, Math.max(10, zoneScore + achScore + puzzleScore + secretScore));
   }
 
-  return { getState: () => state, save, addLog, recalculateAccess, unlockAchievement, addItem, addSecret, getProgressPercent };
+  return { getState: () => state, save, addLog, recalculateAccess, unlockAchievement, addItem, addSecret, claimDailySignal, getProgressPercent };
 })();

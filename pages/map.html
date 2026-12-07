@@ -4,7 +4,7 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Карта Вселенной — GD Digital Universe</title>
   <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/atmosphere.css"><link rel="stylesheet" href="../css/particles.css"><link rel="stylesheet" href="../css/map.css"><link rel="stylesheet" href="../css/terminal.css"><link rel="stylesheet" href="../css/responsive.css">
-  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css">
+  <link rel="stylesheet" href="../css/audio.css"><link rel="stylesheet" href="../css/audioVisualizer.css"><link rel="stylesheet" href="../css/map.css">
 </head>
 <body class="theme-core map-page-body">
   <div class="mouse-light-layer mode-soft" id="mouseLightLayer" aria-hidden="true"><div class="mouse-light-orb" id="mouseLightPrimary"></div><div class="mouse-light-orb secondary-orb" id="mouseLightSecondary"></div></div>
@@ -18,9 +18,33 @@
   </header>
   <button type="button" class="btn-exit-immersion hidden" id="btnExitImmersion">Выйти из режима погружения (ESC)</button>
 
-  <main class="map-workspace" id="mapWorkspace"><div class="map-canvas" id="mapCanvas"><svg class="map-routes-svg" id="mapRoutesSvg" viewBox="0 0 2200 1500"></svg></div></main>
-  <div class="map-quick-nav" id="mapQuickNav"></div>
-  <div class="map-controls"><button type="button" class="map-ctrl-btn" id="btnZoomIn">+</button><button type="button" class="map-ctrl-btn" id="btnZoomOut">−</button><button type="button" class="map-ctrl-btn" id="btnResetCam">⌖</button></div>
+  <section class="map-toolbar" aria-label="Инструменты карты">
+    <label class="map-search-wrap"><span aria-hidden="true">⌕</span><input id="mapSearch" type="search" placeholder="Найти измерение..." autocomplete="off" aria-label="Найти измерение"><kbd>/</kbd></label>
+    <div class="map-filter-group" role="group" aria-label="Фильтр измерений">
+      <button type="button" class="map-filter is-active" data-filter="all">Все</button>
+      <button type="button" class="map-filter" data-filter="visited">Изученные</button>
+      <button type="button" class="map-filter" data-filter="unvisited">Новые</button>
+      <button type="button" class="map-filter" data-filter="secret">Секреты</button>
+    </div>
+    <div class="map-progress-chip"><span class="progress-chip-dot"></span><span id="mapProgressText">1 / 10 исследовано</span></div>
+  </section>
+  <main class="map-workspace" id="mapWorkspace" aria-label="Интерактивная карта. Перетаскивайте для перемещения, используйте колесо мыши для масштаба.">
+    <div class="map-canvas" id="mapCanvas"><svg class="map-routes-svg" id="mapRoutesSvg" viewBox="0 0 2200 1500" aria-hidden="true"></svg></div>
+  </main>
+  <div class="map-quick-nav" id="mapQuickNav" aria-label="Быстрый переход к измерениям"></div>
+  <div class="map-controls" aria-label="Управление картой">
+    <button type="button" class="map-ctrl-btn" id="btnZoomIn" aria-label="Приблизить">+</button>
+    <button type="button" class="map-ctrl-btn" id="btnZoomOut" aria-label="Отдалить">−</button>
+    <button type="button" class="map-ctrl-btn" id="btnResetCam" aria-label="Показать всю карту">⌖</button>
+    <button type="button" class="map-ctrl-btn" id="btnFocusSelected" aria-label="Вернуться к выбранному сектору">◎</button>
+  </div>
+  <aside class="map-minimap" aria-label="Мини-карта">
+    <div class="minimap-heading"><span>СХЕМА ВСЕЛЕННОЙ</span><span id="mapZoomLabel">78%</span></div>
+    <svg id="mapMinimapSvg" viewBox="0 0 2200 1500" role="img" aria-label="Обзор всех измерений">
+      <g id="mapMinimapRoutes"></g><g id="mapMinimapNodes"></g><rect id="mapMinimapViewport" x="0" y="0" width="400" height="300"></rect>
+    </svg>
+    <div class="minimap-hint">Нажми на схему, чтобы переместиться</div>
+  </aside>
   <div class="map-legend"><div class="legend-item"><span class="legend-dot dot-visited"></span> Изучено</div><div class="legend-item"><span class="legend-dot dot-new"></span> Не исследовано</div><div class="legend-item"><span class="legend-dot dot-secret"></span> Секретный сектор</div></div>
 
   <aside class="zone-inspector hidden-panel" id="zoneInspector">
